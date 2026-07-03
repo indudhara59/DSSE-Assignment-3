@@ -1,0 +1,409 @@
+rank,token,total_count,document_frequency,percent_documents,candidate_class,decision,replacement_class,source,reason,original_decision,review_rationale
+1,simpleclassname,1656,622,40.26,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+2,container,1408,448,29.0,,replace,Component,high_frequency,High-frequency token without exact ontology match,review,High-confidence Yarn-specific component term
+3,application,1025,400,25.89,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+4,yarn,962,485,31.39,Project_or_generic,remove,,manual_rule,project name; often too broad for topic modeling,review,Project/tracker term; demonstrated topic noise
+5,resource,892,346,22.39,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+6,queue,858,221,14.3,Component|Pattern,keep,,ontology_exact_match,Exact match in ontology sheet,review,Yarn usage can denote both a scheduler structure and a scheduling pattern
+7,support,780,454,29.39,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+8,node,776,281,18.19,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+9,use,776,451,29.19,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+10,rm,745,346,22.39,,replace,Component,high_frequency,High-frequency token without exact ontology match,review,High-confidence Yarn-specific component term
+11,user,602,248,16.05,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+12,add,597,420,27.18,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+13,run,581,316,20.45,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+14,service,575,238,15.4,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+15,need,567,430,27.83,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+16,scheduler,484,239,15.47,,replace,Component,high_frequency,High-frequency token without exact ontology match,review,High-confidence Yarn-specific component term
+17,cluster,474,254,16.44,,replace,Component,high_frequency,High-frequency token without exact ontology match,review,High-confidence Yarn-specific component term
+18,methodorvariablename,456,203,13.14,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+19,nm,452,209,13.53,,replace,Component,high_frequency,High-frequency token without exact ontology match,review,High-confidence Yarn-specific component term
+20,request,413,210,13.59,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+21,new,411,261,16.89,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+22,would,365,226,14.63,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+23,simplemethodorvariablename,342,153,9.9,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+24,make,331,253,16.38,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+25,change,330,227,14.69,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+26,jira,316,279,18.06,Project_or_generic,remove,,manual_rule,issue-tracker term; often too broad for topic modeling,review,Project/tracker term; demonstrated topic noise
+27,api,311,186,12.04,Component|Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Multi-class ontology match resolved from sampled Yarn contexts
+28,job,304,144,9.32,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+29,one,301,208,13.46,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+30,time,292,193,12.49,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+31,allow,289,205,13.27,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+32,file,285,116,7.51,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+33,create,280,187,12.1,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+34,log,277,91,5.89,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+35,set,276,164,10.61,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+36,client,276,153,9.9,Component|Pattern,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Multi-class ontology match resolved from sampled Yarn contexts
+37,currently,272,250,16.18,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+38,configuration,272,145,9.39,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+39,get,266,172,11.13,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+40,provide,263,196,12.69,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+41,schedule,260,145,9.39,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+42,app,250,129,8.35,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+43,could,249,178,11.52,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+44,like,244,193,12.49,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+45,capacity,239,122,7.9,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+46,base,233,178,11.52,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+47,state,228,112,7.25,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+48,start,214,134,8.67,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+49,task,213,108,6.99,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+50,different,213,142,9.19,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+51,implement,200,152,9.84,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+52,process,200,91,5.89,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+53,also,198,174,11.26,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+54,timeline,198,97,6.28,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+55,work,197,146,9.45,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+56,data,195,119,7.7,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+57,store,191,112,7.25,Component|Connector,keep,,ontology_exact_match,Exact match in ontology sheet,review,Yarn usage can denote both a state-store component and the action of storing
+58,policy,190,90,5.83,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+59,implementation,189,138,8.93,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+60,rest,189,113,7.31,Pattern|Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Multi-class ontology match resolved from sampled Yarn contexts
+61,type,184,86,5.57,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+62,memory,183,84,5.44,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+63,launch,182,94,6.08,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+64,case,181,140,9.06,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+65,allocate,179,114,7.38,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+66,docker,177,56,3.62,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+67,event,176,61,3.95,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+68,may,176,134,8.67,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+69,allocation,174,109,7.06,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+70,current,171,149,9.64,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+71,restart,171,87,5.63,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+72,information,169,115,7.44,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+73,multiple,169,124,8.03,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+74,label,167,50,3.24,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+75,heartbeat,166,72,4.66,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+76,preemption,166,58,3.75,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+77,track,166,141,9.13,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+78,call,163,95,6.15,Connector|Connector_Data,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Multi-class ontology match resolved from sampled Yarn contexts
+79,example,162,129,8.35,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+80,issue,161,118,7.64,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+81,way,160,132,8.54,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+82,server,159,89,5.76,Component|Pattern,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Multi-class ontology match resolved from sampled Yarn contexts
+83,enable,159,127,8.22,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+84,handle,158,121,7.83,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+85,share,156,71,4.6,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+86,require,155,122,7.9,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+87,list,154,94,6.08,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+88,exist,153,130,8.41,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+89,code,149,103,6.67,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+90,apps,149,93,6.02,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+91,manager,146,81,5.24,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+92,per,146,104,6.73,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+93,well,143,125,8.09,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+94,fair,142,62,4.01,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+95,feature,142,98,6.34,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+96,entity,137,48,3.11,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+97,propose,135,123,7.96,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+98,want,135,108,6.99,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+99,able,135,116,7.51,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+100,web,134,68,4.4,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+101,update,133,93,6.02,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+102,submit,132,84,5.44,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+103,design,131,115,7.44,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+104,hadoop,130,73,4.72,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+105,interface,129,83,5.37,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+106,framework,127,71,4.6,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+107,specify,126,76,4.92,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+108,class,125,69,4.47,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+109,follow,125,112,7.25,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+110,hdfs,122,69,4.47,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+111,level,121,77,4.98,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+112,take,120,99,6.41,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+113,default,118,74,4.79,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+114,priority,118,50,3.24,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+115,available,117,91,5.89,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+116,write,117,75,4.85,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+117,kill,117,62,4.01,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+118,umbrella,116,102,6.6,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+119,mechanism,116,72,4.66,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+120,without,116,105,6.8,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+121,etc,114,101,6.54,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+122,introduce,114,97,6.28,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+123,large,114,76,4.92,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+124,improve,113,91,5.89,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+125,cache,113,43,2.78,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+126,instead,111,92,5.95,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+127,fail,109,66,4.27,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+128,problem,108,77,4.98,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+129,good,108,97,6.28,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+130,attempt,108,54,3.5,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+131,federation,108,71,4.6,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+132,many,107,76,4.92,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+133,cpu,107,43,2.78,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+134,classname,106,43,2.78,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+135,system,106,71,4.6,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+136,versionnumber,106,42,2.72,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+137,configure,106,77,4.98,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+138,via,106,87,5.63,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+139,first,105,76,4.92,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+140,number,105,81,5.24,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+141,long,105,75,4.85,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+142,directory,105,44,2.85,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+143,move,105,76,4.92,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+144,local,104,56,3.62,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+145,token,104,42,2.72,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+146,instance,104,50,3.24,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+147,value,103,51,3.3,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+148,separate,103,75,4.85,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+149,limit,103,64,4.14,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+150,load,103,62,4.01,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+151,placement,103,50,3.24,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+152,two,101,80,5.18,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+153,give,101,77,4.98,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+154,single,101,78,5.05,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+155,return,100,66,4.27,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+156,however,99,94,6.08,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+157,reservation,99,48,3.11,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+158,test,99,61,3.95,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+159,config,98,49,3.17,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+160,possible,98,94,6.08,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+161,specific,98,74,4.79,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+162,logic,97,64,4.14,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+163,part,97,85,5.5,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+164,gpu,97,20,1.29,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+165,check,96,62,4.01,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+166,disk,96,39,2.52,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+167,order,95,68,4.4,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+168,access,95,57,3.69,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+169,map,94,52,3.37,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+170,parent,94,45,2.91,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+171,storage,94,38,2.46,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+172,component,93,49,3.17,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+173,method,92,44,2.85,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+174,apis,92,59,3.82,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+175,ui,92,58,3.75,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+176,name,91,50,3.24,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+177,id,91,49,3.17,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+178,include,90,82,5.31,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+179,send,90,65,4.21,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+180,thread,88,48,3.11,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+181,manage,87,66,4.27,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+182,eg,87,70,4.53,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+183,filepath,87,44,2.85,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+184,solution,87,74,4.79,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+185,since,87,74,4.79,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+186,query,86,47,3.04,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+187,scenario,85,70,4.53,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+188,today,85,74,4.79,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+189,management,84,52,3.37,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+190,common,83,71,4.6,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+191,functionality,83,57,3.69,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+192,option,83,56,3.62,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+193,define,81,56,3.62,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+194,still,80,69,4.47,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+195,cause,80,68,4.4,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+196,operation,80,50,3.24,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+197,command,80,42,2.72,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+198,router,80,41,2.65,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+199,even,79,71,4.6,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+200,flow,79,32,2.07,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+201,opportunistic,78,32,2.07,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+202,key,78,41,2.65,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+203,address,77,52,3.37,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+204,every,77,61,3.95,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+205,read,77,45,2.91,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+206,consider,77,59,3.82,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+207,similar,77,73,4.72,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+208,host,77,46,2.98,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+209,aggregation,77,26,1.68,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+210,usage,76,50,3.24,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+211,preempt,76,39,2.52,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+212,performance,76,54,3.5,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+213,already,75,71,4.6,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+214,let,75,60,3.88,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+215,upgrade,75,31,2.01,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+216,core,74,34,2.2,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+217,path,74,40,2.59,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+218,extend,74,57,3.69,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+219,image,74,18,1.17,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+220,try,74,61,3.95,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+221,constraint,73,34,2.2,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+222,see,72,65,4.21,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+223,structuredcodeblock,72,48,3.11,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+224,high,71,61,3.95,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+225,might,71,60,3.88,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+226,aggregate,71,38,2.46,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+227,detail,70,64,4.14,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+228,back,70,55,3.56,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+229,expose,69,55,3.56,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+230,collector,69,33,2.14,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+231,filter,69,36,2.33,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+232,proxy,69,33,2.14,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+233,remove,68,50,3.24,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+234,active,68,38,2.46,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+235,find,67,53,3.43,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+236,control,67,51,3.3,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+237,utilization,66,40,2.59,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+238,mode,66,39,2.52,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+239,info,66,42,2.72,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+240,nodemanager,65,38,2.46,,replace,Component,high_frequency,High-frequency token without exact ontology match,review,High-confidence Yarn-specific component term
+241,help,65,52,3.37,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+242,protocol,65,49,3.17,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+243,finish,65,37,2.39,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+244,within,64,54,3.5,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+245,ability,64,51,3.3,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+246,across,64,51,3.3,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+247,complete,63,46,2.98,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+248,requirement,63,51,3.3,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+249,size,63,44,2.85,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+250,distribute,62,45,2.91,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+251,side,62,44,2.85,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+252,property,62,33,2.14,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+253,point,62,53,3.43,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+254,easy,62,59,3.82,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+255,proposal,62,53,3.43,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+256,place,62,53,3.43,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+257,failure,62,37,2.39,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+258,behavior,62,43,2.78,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+259,know,62,51,3.3,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+260,think,61,51,3.3,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+261,go,61,57,3.69,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+262,hbase,61,35,2.27,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+263,attribute,61,28,1.81,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+264,increase,60,38,2.46,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+265,useful,60,52,3.37,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+266,patch,60,44,2.85,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+267,approach,60,47,3.04,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+268,come,60,51,3.3,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+269,security,60,34,2.2,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+270,version,59,38,2.46,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+271,keep,59,51,3.3,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+272,response,59,39,2.52,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+273,look,59,47,3.04,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+274,assign,59,39,2.52,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+275,decommission,58,16,1.04,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+276,wait,58,44,2.85,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+277,ie,58,47,3.04,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+278,stop,58,35,2.27,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+279,table,58,28,1.81,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+280,fix,57,44,2.85,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+281,result,57,43,2.78,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+282,githublink,57,18,1.17,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+283,network,57,35,2.27,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+284,cli,56,35,2.27,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+285,endpoint,56,29,1.88,Component|Pattern,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Multi-class ontology match resolved from sampled Yarn contexts
+286,another,56,49,3.17,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+287,weblink,55,43,2.78,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+288,device,55,21,1.36,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+289,parameter,55,34,2.2,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+290,group,55,29,1.88,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+291,environment,54,41,2.65,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+292,mean,54,43,2.78,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+293,object,54,38,2.46,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+294,delay,54,27,1.75,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+295,simple,53,42,2.72,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+296,discussion,53,49,3.17,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+297,either,53,50,3.24,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+298,pluggable,53,37,2.39,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+299,reduce,53,47,3.04,,keep,,high_frequency,High-frequency token without exact ontology match,review,No sufficiently certain ontology replacement or removal rule
+300,certain,52,41,2.65,,remove,,high_frequency,High-frequency token without exact ontology match,review,Generic discourse term; demonstrated topic noise
+307,execute,52,35,2.27,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+310,connection,51,26,1.68,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+312,userprofilelink,51,24,1.55,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+316,controller,51,12,0.78,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+319,context,49,36,2.33,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+324,field,48,28,1.81,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+327,layer,48,36,2.33,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+332,rpc,46,34,2.2,Pattern|Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Multi-class ontology match resolved from sampled Yarn contexts
+334,format,46,24,1.55,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+343,monitor,44,30,1.94,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+344,page,44,23,1.49,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+349,execution,44,36,2.33,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+353,java,43,25,1.62,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+363,receive,42,27,1.75,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+366,machine,42,34,2.2,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+378,module,41,25,1.62,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+390,model,39,28,1.81,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+403,secure,38,27,1.75,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+411,record,37,17,1.1,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+414,depend,36,34,2.2,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+416,view,36,27,1.75,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+417,tool,36,26,1.68,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+419,message,36,23,1.49,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+434,async,34,22,1.42,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+439,spark,34,22,1.42,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+440,deploy,34,18,1.17,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+446,function,33,26,1.68,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+453,structure,32,24,1.55,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+456,native,32,25,1.62,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+462,trigger,31,25,1.62,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+464,communication,31,22,1.42,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+466,scale,31,19,1.23,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+473,accept,30,23,1.49,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+478,http,30,16,1.04,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+511,integrate,28,25,1.62,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+516,library,28,21,1.36,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+518,source,27,22,1.42,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+524,partition,27,8,0.52,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+525,flexible,27,23,1.49,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+534,provider,26,14,0.91,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+555,parse,25,18,1.17,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+566,platform,25,13,0.84,Component|Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Multi-class ontology match resolved from sampled Yarn contexts
+573,session,25,8,0.52,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+577,dispatcher,24,12,0.78,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+600,noformatblock,23,10,0.65,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+610,reuse,23,17,1.1,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+612,configurable,22,17,1.1,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+616,authentication,22,15,0.97,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+639,worker,21,8,0.52,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+641,collect,21,15,0.97,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+647,throughput,21,16,1.04,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+648,consume,21,19,1.23,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+657,retrieve,21,15,0.97,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+676,upload,20,15,0.97,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+702,database,19,9,0.58,Component|Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Multi-class ontology match resolved from sampled Yarn contexts
+703,connect,19,16,1.04,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+704,package,19,14,0.91,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+712,handler,18,10,0.65,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+713,json,18,13,0.84,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+714,mb,18,9,0.58,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+716,save,18,18,1.17,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+728,link,18,10,0.65,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+734,latency,18,15,0.97,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+740,listener,18,5,0.32,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+741,interceptor,18,12,0.78,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+742,scalable,18,13,0.84,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+754,asynchronous,17,15,0.97,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+774,lookup,16,11,0.71,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+798,rout,16,12,0.78,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+800,push,16,12,0.78,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+814,fifo,15,14,0.91,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+818,efficient,15,14,0.91,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+827,issuelink,15,13,0.84,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+830,availability,15,13,0.84,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+844,apache,15,7,0.45,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+854,scalability,14,11,0.71,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+860,zookeeper,14,9,0.58,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+861,notify,14,13,0.84,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+862,inlinecodesample,14,11,0.71,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+866,cloud,14,9,0.58,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+867,sync,14,10,0.65,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+870,pull,14,9,0.58,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+897,effective,13,10,0.65,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+902,kerberos,13,11,0.71,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+905,forward,13,12,0.78,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+911,robust,13,10,0.65,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+912,speed,13,10,0.65,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+921,standard,13,9,0.58,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+929,communicate,13,13,0.84,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+930,route,13,12,0.78,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+947,flexibility,12,12,0.78,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+954,imageattachment,12,7,0.45,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+1012,encapsulate,11,10,0.65,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1024,usability,11,9,0.58,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1026,batch,11,7,0.45,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1032,monitoring,11,10,0.65,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1041,stream,11,10,0.65,Connector|Pattern,keep,,ontology_exact_match,Exact match in ontology sheet,review,"Contexts mix streaming data, APIs, and ordinary stream actions"
+1042,compatibility,11,9,0.58,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1043,interaction,11,9,0.58,Connector,replace,Connector,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1053,authorization,11,6,0.39,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1083,flex,10,5,0.32,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1088,attachment,10,5,0.32,Marker,remove,,rust_marker,Rust cleaner marker token; review for removal before LDA,remove,Rust cleaner marker; demonstrated topic noise
+1095,integration,10,8,0.52,Requirement,replace,Requirement,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1096,engine,10,6,0.39,Component,replace,Component,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1111,payload,10,6,0.39,Connector_Data,replace,Connector_Data,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1117,authenticate,10,8,0.52,Pattern,replace,Pattern,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1122,tensorflow,10,5,0.32,Technology,replace,Technology,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match
+1138,maintenance,10,7,0.45,Quality_Attribute,replace,Quality_Attribute,ontology_exact_match,Exact match in ontology sheet,review,Single-class exact ontology match

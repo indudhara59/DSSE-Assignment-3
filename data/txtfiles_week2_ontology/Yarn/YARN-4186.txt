@@ -1,0 +1,16 @@
+public
+ontology_technology
+ontology_component
+type
+tez
+ontology_connector
+ontology_component
+ontology_requirement
+location
+ontology_component
+ontology_connector
+ontology_component
+ontology_connector
+public
+ontology_requirement
+jon

@@ -1,0 +1,17 @@
+extend
+ask
+ontology_connector_data
+additional
+ontology_component
+extend
+ask
+ontology_connector_data
+ontology_component
+additional
+ontology_connector_data
+describe
+ontology_connector_data
+resource
+requirement
+cpu
+memory

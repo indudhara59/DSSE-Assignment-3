@@ -1,0 +1,14 @@
+ontology_component
+ontology_requirement
+ontology_requirement
+control
+prevent
+ontology_connector_data
+exfiltration
+ontology_component
+helpful
+firewall
+rule
+ontology_connector_data
+user/queue
+ontology_component

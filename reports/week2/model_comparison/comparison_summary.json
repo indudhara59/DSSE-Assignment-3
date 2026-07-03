@@ -1,0 +1,12 @@
+{
+  "issue_count": 1545,
+  "lda_topic_count": 6,
+  "bertopic_topic_count_excluding_outliers": 12,
+  "bertopic_clustered_issues": 1049,
+  "bertopic_outliers": 496,
+  "bertopic_coverage_percent": 67.89644012944984,
+  "semantic_shared_or_specialized_topics": 11,
+  "bertopic_specific_topics": [
+    5
+  ]
+}

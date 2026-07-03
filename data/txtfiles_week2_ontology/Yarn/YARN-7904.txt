@@ -1,0 +1,16 @@
+privilege
+trust
+ontology_component
+support
+entrypoint
+mode
+run
+ontology_component
+ontology_component
+likely
+wo
+clean
+permission
+prevent
+directory
+read-only

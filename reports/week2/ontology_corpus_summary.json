@@ -1,0 +1,42 @@
+{
+  "source": "data\\processed\\yarn_tokens.jsonl",
+  "issue_count": 1545,
+  "matrix_shape": [
+    1545,
+    6228
+  ],
+  "source_vocabulary_size": 6481,
+  "adjusted_vocabulary_size": 6228,
+  "source_token_count": 77982,
+  "adjusted_token_count": 65463,
+  "empty_documents": 0,
+  "removed_occurrences": 12457,
+  "single_token_replacements": 18442,
+  "phrase_replacements": 62,
+  "distinct_matched_phrases": 13,
+  "matched_phrases": {
+    "active directory->Technology": 1,
+    "amazon ec2->Technology": 2,
+    "apache spark->Technology": 1,
+    "back end->Component": 1,
+    "client server->Pattern": 9,
+    "data store->Component": 2,
+    "front end->Component": 1,
+    "load balance->Pattern": 9,
+    "master slave->Pattern": 3,
+    "protocol buffer->Technology": 1,
+    "resource pool->Pattern": 1,
+    "stored procedure->Component": 1,
+    "web service->Technology": 30
+  },
+  "ontology_tokens": {
+    "ontology_component": 9332,
+    "ontology_connector": 2324,
+    "ontology_connector_data": 1547,
+    "ontology_pattern": 930,
+    "ontology_quality_attribute": 823,
+    "ontology_requirement": 1132,
+    "ontology_technology": 2416
+  },
+  "baseline_files_modified": false
+}

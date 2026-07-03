@@ -1,0 +1,11 @@
+support
+ontology_technology
+ontology_technology
+attribute
+configuration
+focusses
+support
+ontology_connector_data
+ontology_technology
+attribute
+ontology_technology

@@ -1,0 +1,7 @@
+update
+fair
+ontology_component
+ontology_requirement
+aware
+resource
+type

@@ -1,0 +1,9 @@
+move
+yarn-native-service
+ontology_technology
+ontology_component
+hadoop-yarn-slider-core
+ontology_component
+plan
+ontology_component
+slider-core

@@ -1,0 +1,17 @@
+ontology_technology
+ontology_technology
+submit/update/delete
+reservation
+track
+work
+extend
+support
+ontology_technology
+ontology_component
+submit/update/delete
+reservation
+ease
+ontology_requirement
+external
+ontology_technology
+java-based

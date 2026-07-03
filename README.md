@@ -1,4 +1,12 @@
-# DSSE Assignment 3 - Week 1
+# DSSE Assignment 3
+
+Week 1 prepares the Yarn issue corpus and document-term matrix. Week 2 runs and
+evaluates LDA and BERTopic, including ontology experiments, coherence analysis,
+topic proportions, human-reviewed labels, and the RQ1 comparison.
+
+- [Week 2 final report](WEEK2_REPORT.md)
+
+## Week 1
 
 This repository contains the Week 1 data-preparation pipeline for the **Yarn** project. The goal of Week 1 was to collect Jira issue data, normalize it into the required simplified structure, clean and preprocess issue text, create the vocabulary, and build the document-term matrix for later LDA/topic-modeling work.
 

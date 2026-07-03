@@ -1,0 +1,14 @@
+add
+shutdown
+support
+non-service
+ontology_component
+ontology_component
+non-service
+ontology_component
+ontology_component
+transition
+standby
+ontology_component
+completely
+turn

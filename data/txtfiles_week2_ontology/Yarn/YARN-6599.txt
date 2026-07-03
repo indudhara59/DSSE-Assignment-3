@@ -1,0 +1,3 @@
+support
+anti-affinity
+constraint

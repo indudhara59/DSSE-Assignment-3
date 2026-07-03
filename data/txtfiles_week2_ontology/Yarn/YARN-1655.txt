@@ -1,0 +1,6 @@
+add
+implementation
+support
+increase/decrease
+ontology_component
+resource

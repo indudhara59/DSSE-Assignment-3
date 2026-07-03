@@ -1,0 +1,16 @@
+create
+ontology_pattern
+metric
+ontology_component
+apply
+ontology_component
+ontology_pattern
+ontology_pattern
+add
+ontology_pattern
+metric
+ontology_component
+apply
+ontology_component
+ontology_pattern
+ontology_pattern

@@ -1,0 +1,11 @@
+support
+ontology_technology
+ontology_component
+query
+fpga
+allocation
+support
+ontology_component
+curl
+8042/ws/v1/node/resources/methodorvariablename
+2ffpga

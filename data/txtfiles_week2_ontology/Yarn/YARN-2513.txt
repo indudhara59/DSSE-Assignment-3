@@ -1,0 +1,14 @@
+ontology_component
+ontology_technology
+uis
+allow
+pluggable
+uis
+describe
+tez-8
+infrastructure
+ontology_component
+ontology_technology
+script
+ontology_technology
+uis

@@ -1,0 +1,16 @@
+launch
+ontology_component
+collector
+unmanaged
+ontology_component
+collector
+launch
+whenever
+ontology_component
+launch
+ontology_component
+unmanaged
+ontology_component
+collector
+never
+launch

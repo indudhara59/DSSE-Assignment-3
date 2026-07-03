@@ -1,0 +1,15 @@
+create
+ontology_component
+ontology_pattern
+ontology_component
+instead
+ontology_component
+new
+ontology_component
+ontology_pattern
+create
+ontology_component
+ontology_quality_attribute
+ontology_pattern
+containertoken
+ontology_component

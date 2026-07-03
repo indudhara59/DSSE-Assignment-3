@@ -1,0 +1,16 @@
+master-worker
+ontology_component
+master
+ontology_component
+scenario
+force
+fit
+map-reduce
+ontology_component
+benefit
+real/near
+realtime
+workload
+ontology_quality_attribute
+ontology_component
+resource

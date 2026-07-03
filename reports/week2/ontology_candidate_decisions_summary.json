@@ -1,0 +1,20 @@
+{
+  "candidate_count": 408,
+  "decision_counts": {
+    "keep": 150,
+    "remove": 78,
+    "replace": 180
+  },
+  "replacement_class_counts": {
+    "Component": 45,
+    "Connector": 35,
+    "Connector_Data": 13,
+    "Pattern": 23,
+    "Quality_Attribute": 26,
+    "Requirement": 12,
+    "Technology": 26
+  },
+  "all_candidates_decided": true,
+  "unresolved_review_decisions": 0,
+  "note": "These decisions are reviewed but not yet applied to the corpus."
+}

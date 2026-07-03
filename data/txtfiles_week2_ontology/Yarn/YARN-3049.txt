@@ -1,0 +1,17 @@
+storage
+implementation
+ontology_connector
+storage
+reader
+ontology_component
+fetch
+raw
+ontology_connector_data
+ontology_technology
+backend
+ontology_connector
+exist
+query
+new
+reader
+design

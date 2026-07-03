@@ -1,0 +1,14 @@
+augment
+ontology_component
+ontology_component
+ontology_component
+ontology_connector_data
+ontology_component
+location
+yarn-392
+yarn-398
+complete
+ontology_quality_attribute
+offer
+ontology_connector
+ontology_requirement

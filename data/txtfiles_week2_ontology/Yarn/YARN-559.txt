@@ -1,0 +1,12 @@
+ontology_technology
+ontology_technology
+ontology_quality_attribute
+ontology_technology
+jar
+dependency
+interact
+prevent
+unnecessary
+leakage
+internal
+stuff

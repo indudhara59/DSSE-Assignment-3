@@ -1,0 +1,14 @@
+{
+  "corpus": "week1_baseline",
+  "topic_count": 6,
+  "alpha": 0.01,
+  "eta": 0.01,
+  "max_iterations": 100,
+  "random_state": 42,
+  "top_words": 20,
+  "c_v": 0.35562503284766916,
+  "u_mass": -1.9630726753257537,
+  "perplexity": 1452.516126083242,
+  "selected_output_directory": "reports/week2/final_model_evaluation/k6_seed42",
+  "selection_status": "final_for_downstream_week2_analysis"
+}

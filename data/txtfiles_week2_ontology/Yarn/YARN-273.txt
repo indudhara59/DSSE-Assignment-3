@@ -1,0 +1,16 @@
+add
+unmanaged
+ontology_component
+in-process
+unmanagedamlauncher
+assumes
+launched
+separate
+ontology_component
+add
+support
+run
+jvm
+extend
+add
+ontology_component

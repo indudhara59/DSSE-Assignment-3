@@ -1,0 +1,14 @@
+stateless
+federation
+ontology_pattern
+ontology_requirement
+implementation
+ontology_requirement
+ontology_pattern
+require
+maintaing
+state
+choice
+eg
+weight
+random

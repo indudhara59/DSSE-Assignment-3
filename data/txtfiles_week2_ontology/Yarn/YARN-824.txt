@@ -1,0 +1,15 @@
+add
+static
+factory
+ontology_component
+lib
+ontology_component
+ontology_connector
+abstract
+ontology_component
+annotate
+impl
+private
+purpose
+ontology_connector
+impl

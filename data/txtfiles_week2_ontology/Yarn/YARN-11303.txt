@@ -1,0 +1,11 @@
+upgrade
+jquery
+ui
+jquery-ui
+version
+trunk
+follow
+vulnerability
+cve-2022-31160
+upgrade
+least

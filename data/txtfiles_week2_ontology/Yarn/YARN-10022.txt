@@ -1,0 +1,17 @@
+create
+ontology_component
+ontology_technology
+ontology_technology
+validate
+configuration
+rmwebservice
+ontology_connector
+new
+ontology_technology
+ontology_connector
+configuration
+input
+validates
+return
+success
+failure

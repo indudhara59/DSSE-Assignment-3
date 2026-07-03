@@ -1,0 +1,16 @@
+add
+support
+resource
+profile
+add
+support
+resource
+profile
+ontology_component
+side
+allow
+ontology_component
+shorthands
+specify
+resource
+requirement

@@ -1,0 +1,14 @@
+{
+  "corpus": "week1_baseline",
+  "matrix_shape": [
+    1545,
+    6481
+  ],
+  "topic_count": 10,
+  "alpha": 0.01,
+  "eta": 0.01,
+  "max_iterations": 100,
+  "random_state": 42,
+  "top_words": 20,
+  "perplexity": 1441.3440115466558
+}

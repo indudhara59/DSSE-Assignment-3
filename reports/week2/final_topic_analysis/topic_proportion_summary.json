@@ -1,0 +1,43 @@
+{
+  "issue_count": 1545,
+  "topic_count": 6,
+  "uniform_probability": 0.16666666666666666,
+  "primary_presence_threshold": 0.2,
+  "primary_threshold_reason": "0.20 is above the uniform six-topic probability of 1/6",
+  "sensitivity_presence_threshold": 0.1,
+  "dominant_probability": {
+    "mean": 0.6930095637965726,
+    "median": 0.6598215990171898,
+    "minimum": 0.23878540784575455,
+    "maximum": 0.9999362293702013
+  },
+  "confidence_bands": {
+    "strong": {
+      "count": 667,
+      "percent": 43.1715210355987
+    },
+    "moderate": {
+      "count": 600,
+      "percent": 38.83495145631068
+    },
+    "weak": {
+      "count": 278,
+      "percent": 17.993527508090615
+    }
+  },
+  "topic_count_distribution_ge_0_20": {
+    "1": 553,
+    "2": 834,
+    "3": 154,
+    "4": 4
+  },
+  "topic_count_distribution_ge_0_10": {
+    "1": 354,
+    "2": 756,
+    "3": 373,
+    "4": 59,
+    "5": 3
+  },
+  "mixed_issues_ge_0_20": 992,
+  "mixed_issues_ge_0_10": 1191
+}

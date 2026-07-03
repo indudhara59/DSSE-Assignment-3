@@ -1,0 +1,12 @@
+ontology_technology
+ontology_component
+configuration
+ontology_connector
+ontology_component
+ontology_component
+configuration
+ontology_connector
+ontology_technology
+associate
+builder
+ontology_connector_data

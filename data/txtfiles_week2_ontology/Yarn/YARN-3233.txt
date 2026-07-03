@@ -1,0 +1,12 @@
+ontology_connector
+ontology_component
+common
+configuration
+parser
+create
+abstraction
+configuration
+ontology_pattern
+support
+plain/hierarchy
+configuration

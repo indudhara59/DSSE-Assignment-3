@@ -1,0 +1,16 @@
+{
+  "deliverables_checked": 36,
+  "deliverables_present": 36,
+  "missing": [],
+  "checks": {
+    "no_missing_or_empty_deliverables": true,
+    "lda_issue_rows_1545": true,
+    "bertopic_issue_rows_1545": true,
+    "issue_keys_match": true,
+    "lda_topics_6": true,
+    "bertopic_topics_12_plus_outlier": true,
+    "coherence_score_rows_16": true,
+    "combined_catalog_rows_19": true
+  },
+  "all_checks_passed": true
+}

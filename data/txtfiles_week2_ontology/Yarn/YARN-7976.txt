@@ -1,0 +1,14 @@
+atsv2
+ontology_connector
+acls
+ontology_technology
+ontology_technology
+ontology_connector_data
+domain/domains
+ontology_technology
+ontology_technology
+ontology_connector_data
+domain
+domain
+filepath/\
+domainid

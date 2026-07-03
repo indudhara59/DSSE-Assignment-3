@@ -1,0 +1,295 @@
+topic,rank,issue_key,probability,text
+0,1,YARN-7419,1.0,"CapacityScheduler: Allow auto leaf queue creation after queue mapping
+This involves changes to queue mapping flow to pass along context information for auto queue creation. Auto creation of queues will be part of Capacity Scheduler flow while attempting to resolve queues during application submission. The leaf queues which do not exist are auto created under parent queues which have been explicitly enabled for auto queue creation . In order to determine which parent queue to create the leaf queues under - parent queues need to be specified in queue mapping configuration"
+0,2,YARN-1864,1.0,"Fair Scheduler Dynamic Hierarchical User Queues
+In Fair Scheduler, we want to be able to create user queues under any parent queue in the hierarchy. For eg. Say user1 submits a job to a parent queue called METHODORVARIABLENAME, we want be able to create a new queue called METHODORVARIABLENAME and run user1's job in METHODORVARIABLENAME further jobs submitted by this user to METHODORVARIABLENAME will be run in this newly created METHODORVARIABLENAME.
+This is very similar to the 'user-as-default' feature in Fair Scheduler which creates user queues under root queue. But we want the ability to create user queues under ANY parent queue.
+Why do we want this ?
+1. Preemption : these dynamically created user queues can preempt each other if its fair share is not met. So there is fairness among users.
+User queues can also preempt other non-user leaf queue as well if below fair share.
+2. Allocation to user queues : we want all the user queries(adhoc) to consume only a fraction of resources in the shared cluster. By creating this feature,we could do that by giving a fair share to the parent user queue which is then redistributed to all the dynamically created user queues."
+0,3,YARN-2026,0.2504337667436699,"Fair scheduler: Consider only active queues for computing fairshare
+Problem1- While using hierarchical queues in fair scheduler,there are few scenarios where we have seen a leaf queue with least fair share can take majority of the cluster and starve a sibling parent queue which has greater weight/fair share and preemption doesn't kick in to reclaim METHODORVARIABLENAME root cause seems to be that fair share of a parent queue is distributed to all its children irrespective of whether its an active or an inactive(no apps running) queue. Preemption based on fair share kicks in only if the usage of a queue is less than 50% of its fair share and if it has demands greater than that. When there are many queues under a parent queue(with high fair share),the child queue's fair share becomes really low. As a result when only few of these child queues have apps running,they reach their tiny fair share quickly and preemption doesn't happen even if other leaf queues(non-sibling) are hogging the METHODORVARIABLENAME can be solved by dividing fair share of parent queue only to active child METHODORVARIABLENAME is an example describing the problem and proposed solution:METHODORVARIABLENAME is a leaf queue with weight METHODORVARIABLENAME is parent queue with weight METHODORVARIABLENAME has 10 child leaf queues : METHODORVARIABLENAME(1..10)Above config,results in METHODORVARIABLENAME having 80% fair shareand each of its ten child queue would have 8% fair share. Preemption would happen only if the child queue is <4% (SIMPLECLASSNAME=4). Lets say at the moment no apps are running in any of the METHODORVARIABLENAME(1..10) and few apps are running in METHODORVARIABLENAME which is taking up 95% of the METHODORVARIABLENAME till this point,the behavior of FS is METHODORVARIABLENAME,lets say METHODORVARIABLENAME got a big job which requires 30% of the cluster. It would get only the available 5% in the cluster and preemption wouldn't kick in since its above 4%(half fair share).This is bad considering SIMPLEMETHODORVARIABLENAME is under a SIMPLEMETHODORVARIABLENAME parent queue which has 80% fair METHODORVARIABLENAME METHODORVARIABLENAME starts relinquishing containers,we would see the following allocation on the scheduler page:METHODORVARIABLENAME = 95%*METHODORVARIABLENAME=5%This can be solved by distributing a parent's fair share only to active METHODORVARIABLENAME in the example above,since SIMPLEMETHODORVARIABLENAME is the only active queueunder METHODORVARIABLENAME, it would get all its parent's fair share ie. 80%.This would cause preemption to reclaim the 30% needed by SIMPLEMETHODORVARIABLENAME from METHODORVARIABLENAME after SIMPLEMETHODORVARIABLENAME METHODORVARIABLENAME - Also note that similar situation can happen between METHODORVARIABLENAME and METHODORVARIABLENAME,if SIMPLEMETHODORVARIABLENAME hogs the cluster. SIMPLEMETHODORVARIABLENAME can take up 95% cluster and SIMPLEMETHODORVARIABLENAME would be stuck at 5%,until SIMPLEMETHODORVARIABLENAME starts relinquishing containers. We would like each of SIMPLEMETHODORVARIABLENAME and SIMPLEMETHODORVARIABLENAME to get half of METHODORVARIABLENAME fair share ie 40%,which would ensure SIMPLEMETHODORVARIABLENAME gets upto 40% resource if needed through preemption."
+1,1,YARN-2520,0.48833773795519936,"Scalable and High Available Timeline Server
+YARN-2032 will provide a scalable and reliable timeline store based on HBase. However a single instance of the timeline server is not scalable enough to handle a large volume of user requests, being the single bottleneck.
+As the timeline server is the stateless machine, it's not difficult to start multiple timeline server instances and write into the same HBase timeline store. We can make use of Zookeeper to register all the timeline servers, as HA RMs do, and client can randomly pick one server to publish the timeline entities for load balancing.
+Moreover, since multiple timeline servers are started together, they are actually back up each other, solving the high availability problem as well."
+1,2,YARN-8314,0.30584136392930006,"[atsv2 read acls] Update timeline collector to include domain for entities
+The timeline collector should be updated to add the domain info for entities that do not contain it. The putdomain call will be invoked first by the AM so that the collector & backend are aware of this domain information for that application. From then on, the collector will ensure appending of this information to entities written to timeline service."
+1,3,YARN-8234,0.2544578472044712,"Improve RM system metrics publisher's performance by pushing events to timeline server in batch
+When system metrics publisher is enabled, RM will push events to timeline server via restful api. If the cluster load is heavy, many events are sent to timeline server and the timeline server's event handler thread locked. YARN-7266 talked about the detail of this problem. Because of the lock, timeline server can't receive event as fast as it generated in RM and lots of timeline event stays in RM's memory. Finally, those events will consume all RM's memory and RM will start a full gc (which cause an JVM stop-world and cause a timeout from rm to zookeeper) or even get an OOM. The main problem here is that timeline can't receive timeline server's event as fast as it generated. Now, RM system metrics publisher put only one event in a request, and most time costs on handling http header or some thing about the net connection on timeline side. Only few time is spent on dealing with the timeline event which is truly METHODORVARIABLENAME this issue, we add a buffer in system metrics publisher and let publisher send events to timeline server in batch via one request. When sets the batch size to 1000, in out experiment the speed of the timeline server receives events has 100x improvement. We have implement this function int our product environment which accepts 20000 app's in one hour and it works fine."
+2,1,YARN-9000,1.0,"Add missing data access methods to webapp entities classes
+From Hadoop side, we have entity classes which represent the data which can be accessed via REST. All these classes are placed in .../webapp/dao packages (for example METHODORVARIABLENAME).
+Typically these classes are created via constructors (some classes have setters) in controllers and then is marshaled to XML/JSON format for data transfer. Therefore, these classes are used more like as DTO.
+We want to write some UI tests to verify the both YARN Web UIs (current ui and ui2). We need to get some information from REST and compare with information which displayed on UI.
+The problem is we can't use for it the same entities from Hadoop. Because we can't create these entities and set needed data from UI since many getters and setters are missed. So, we will forced to write some layer which represents the same data and exactly copies webapp/dao classes but includes needed getters and setters.
+Access methods are not unified. Some classes have only getters, some have several setters, some have all the necessary getters and setters. In all classes, we have a different set of methods, this is not controlled, new methods are added as necessary. We open a lot of tickets for adding a particular method to a particular class, this lead to some overhead.
+In this ticket, I propose to unify access to the data and add all getters and setters for all YARN webapp/dao classes (I will create a separated ticket for MapReduce project if the idea will be approved and I will start working on this issue).
+Thanks a lot for any comments and attention to this problem!"
+2,2,YARN-7218,0.4963556149747115,"ApiServer REST API naming convention FILEPATH/v1 is already used in Hadoop v2
+In YARN-6626, there is a desire to have ability to run SIMPLECLASSNAME REST API in Resource Manager, this can eliminate the requirement to deploy another daemon service for submitting docker applications. In YARN-5698, a new UI has been implemented as a separate web application. There are some problems in the arrangement that can cause conflicts of how Java session are being managed. The root context of Resource Manager web application is FILEPATH. This is hard coded in SIMPLEMETHODORVARIABLENAME method in FILEPATH. This means all the session management is applied to Web URL of FILEPATH prefix. FILEPATH is independent of FILEPATH context, therefore session management code doesn't apply to FILEPATH. This could be a session management problem, if servlet based code is going to be introduced into FILEPATH web application.
+SIMPLECLASSNAME code base is designed as a separate web application. There is no easy way to inject a separate web application into the same FILEPATH context because SIMPLECLASSNAME is already setup to bind to SIMPLECLASSNAME. Unless SIMPLECLASSNAME code is moved into SIMPLECLASSNAME, otherwise, they will not share the same session management.
+The alternate solution is to keep SIMPLECLASSNAME prefix URL independent of FILEPATH context. However, this will be a departure from YARN web services naming convention. This can be loaded as a separate web application in Resource Manager jetty server. One possible proposal is FILEPATH/v1/services. This can keep SIMPLECLASSNAME code modular and independent from Resource Manager."
+2,3,YARN-2879,0.4939900027880912,"Compatibility validation between YARN VERSIONNUMBER/VERSIONNUMBER and VERSIONNUMBER
+Recently, I did some simple backward compatibility experiments. Bascially, I've taken the following 2 steps:
+1. Deploy the application (MR and SIMPLECLASSNAME) that is compiled against old YARN API (SIMPLECLASSNAME/VERSIONNUMBER) on new YARN cluster (SIMPLECLASSNAME). The application is submitted via new Hadoop (SIMPLECLASSNAME) client.
+2. Deploy the application (MR and SIMPLECLASSNAME) that is compiled against old YARN API (SIMPLECLASSNAME/VERSIONNUMBER) on new YARN cluster (SIMPLECLASSNAME). The application is submitted via old Hadoop (SIMPLECLASSNAME/VERSIONNUMBER) client that comes with the app.
+I've tried these 2 steps on both insecure and secure cluster. Here's a short summary:
+ | | | | | | DS VERSIONNUMBER | | DS VERSIONNUMBER | | MR VERSIONNUMBER Shuffle and RT VERSIONNUMBER | | MR VERSIONNUMBER Shuffle and RT VERSIONNUMBER | | MR VERSIONNUMBER Shuffle and RT VERSIONNUMBER | | MR VERSIONNUMBER Shuffle and RT VERSIONNUMBER | | 
+ | Insecure | New Client | OK | OK | Client Incompatible | Client Incompatible | OK | OK | 
+ | Insecure | Old Client | OK | OK | AM Incompatible | Client Incompatible | OK | OK | 
+ | Secure | New Client | OK | OK | Client Incompatible | Client Incompatible | OK | OK | 
+ | Secure | Old Client | OK | OK | AM Incompatible | Client Incompatible | OK | OK | 
+Note that I've tried to run NM with both old and new version of shuffle handler plus the runtime libs.
+In general, the compatibility looks good overall. There're a few issues that are related to MR, but they seem to be not the YARN issue. I'll post the individual problem in the follow-up comments."
+3,1,YARN-1367,1.0,"After restart NM should resync with the RM without killing containers
+After RM restart, the RM sends a resync response to NMs that heartbeat to it. Upon receiving the resync response, the NM kills all containers and re-registers with the RM. The NM should be changed to not kill the container and instead inform the RM about all currently running containers including their allocations etc. After the re-register, the NM should send all pending container completions to the RM as usual."
+3,2,YARN-73,1.0,"nodemanager should cleanup running containers when it starts
+Currently the nodemanager doesn't cleanup running containers when it gets restarted. This can cause containers to get lost and stick around forever. We've seen this happen multiple times when the RM is restarted. When the RM is brought back up, it doesn't know about what was running on the cluster, it tells the NMs to reboot and when the NM reboots it loses what it had running. If there are any containers that are behaving badly there is no one left that knows about them to kill them.
+We should kill any running containers when the nodemanager is being started. Note that when the NM is being brought up it needs to somehow figure out what containers were running and be sure it doesn't kill anything it shouldn't.
+Note, we should also try to kill any running containers when the node manager is shutting down (jira 4213 was filed for this).
+This might change a bit when RM restart is implemented if tasks can actually survive across RM/NM being rebooted, but that can be addressed at that point."
+3,3,YARN-1372,0.7921283305026503,"Ensure all completed containers are reported to the AMs across RM restart
+Currently the NM informs the RM about completed containers and then removes those containers from the RM notification list. The RM passes on that completed container information to the AM and the AM pulls this data. If the RM dies before the AM pulls this data then the AM may not be able to get this information again. To fix this, NM should maintain a separate list of such completed container notifications sent to the RM. After the AM has pulled the containers from the RM then the RM will inform the NM about it and the NM can remove the completed container from the new list. Upon re-register with the RM (after RM restart) the NM should send the entire list of completed containers to the RM along with any other containers that completed while the RM was dead. This ensures that the RM can inform the AM's about all completed containers. Some container completions may be reported more than once since the AM may have pulled the container but the RM may die before notifying the NM about the pull."
+4,1,YARN-11002,1.0,"Resource-aware Opportunistic Container Allocation
+Currently, Centralized opportunistic container (SIMPLECLASSNAME) allocation only considers queue length on nodes.
+However, based on production experience, we found that relying only on queue length for allocating SIMPLECLASSNAME can lead to very high queue times.
+Namely, while we rely on queue length to sort the candidate nodes for SIMPLECLASSNAME allocation, the queue length used in computation can be stale/outdated, depending on node HB frequency, leading to an exceedingly high number of queued nodes. This excessive queueing can lead to queued vertices on the critical path of our jobs blocking the rest of the job's vertices. Here's an example illustrating what can happen:
+Suppose an NM can run 3 containers, and has no allocated containers to start with.
+AM -> RM: heartbeat, allocate 6 containers
+METHODORVARIABLENAME: nothing allocated on NM now, mark 3 containers on NM as allocated to AM, 3 containers from AM outstanding.
+RM -> AM: allocate 3 containers on NM
+NM -> RM: heartbeat with no containers allocated
+METHODORVARIABLENAME: mark 0 containers allocated on NM
+AM -> NM: run 3 containers
+NM ->AM : ACK, run 3 containers, no more capacity on NM
+AM -> RM: heartbeat
+METHODORVARIABLENAME: nothing allocated on NM now, mark 3 more containers on NM as allocated to AM (in reality, there should be 3 containers already allocated on NM, and the 3 marked in this heartbeat will be queued), no containers from AM outstanding.
+RM -> AM: allocate the 3 remaining containers on NM
+We've found that, if SIMPLECLASSNAME are unlucky, they can be co-located with vertices that run for an excessively long period of time, requiring them to wait a long time before they can begin to run. This led to certain jobs experiencing a > 3x increase in median run time. In these cases, it is better for the SIMPLECLASSNAME to remain un-released at the RM until NMs report available resources.
+To address this, we propose a new allocation policy QUEUELENGTHTHENRESOURCES, orthogonal to the original QUEUELENGTH policy, that considers the available node resources when allocating SIMPLECLASSNAME.
+It first sorts the candidate nodes by queue length in an ascending fashion, then by available resources.
+Akin to the QUEUELENGTH policy, the new QUEUELENGTHTHENRESOURCES policy will still pick a random node out of a configurable K nodes for allocation.
+In the case where the maximum queue length on nodes is zero, it simply waits until a node reports available resources to run SIMPLECLASSNAME.
+This JIRA issue will serve as an umbrella issue that encapsulates sub-tasks for this work."
+4,2,YARN-9697,1.0,"Efficient allocation of Opportunistic containers.
+In the current implementation, opportunistic containers are allocated based on the number of queued opportunistic container information received in node heartbeat. This information becomes stale as soon as more opportunistic containers are allocated on that METHODORVARIABLENAME of opportunistic containers happens on the same heartbeat in which AM asks for the containers. When multiple applications request for Opportunistic containers, containers might get allocated on the same set of nodes as already allocated containers on the node are not considered while serving requests from different applications. This can lead to uneven allocation of Opportunistic containers across the cluster leading to increased queuing time"
+4,3,YARN-5220,1.0,"Scheduling of OPPORTUNISTIC containers through YARN RM
+In YARN-2882, we introduced the notion of OPPORTUNISTIC containers, along with the existing GUARANTEED containers of YARN.
+OPPORTUNISTIC containers are allowed to be queued at the NMs (YARN-2883), and are executed as long as there are available resources at the NM. Moreover, they are of lower priority than the GUARANTEED containers, that is, they can be preempted for a GUARANTEED container to start its execution.
+In YARN-2877, we introduced distributed scheduling in YARN, and enabled OPPORTUNISTIC containers to be scheduled exclusively by distributed schedulers.
+In this JIRA, we are proposing to extend the centralized YARN RM in order to enable the scheduling of OPPORTUNISTIC containers in a centralized fashion.
+This way, users can use OPPORTUNISTIC containers to improve the cluster's utilization, without the need to enable distributed scheduling.
+This JIRA is also related to YARN-1011 that introduces the over-commitment of resources, scheduling additional OPPORTUNISTIC containers to the NMs based on the currently used resources and not based only on the allocated resources."
+5,1,YARN-8186,1.0,"[Router] Federation: routing SIMPLEMETHODORVARIABLENAME REST invocations transparently to multiple RMs
+This JIRA tracks the design/implementation of the layer for routing SIMPLECLASSNAME requests to the appropriate RM(s) in a federated YARN cluster."
+5,2,YARN-3664,1.0,"Federation SIMPLECLASSNAME internal APIs
+The federation Policy Store contains information about the capacity allocations made by users, their mapping to sub-clusters and the policies that each of the components (Router, SIMPLECLASSNAME, RMs) should enforce"
+5,3,YARN-8900,1.0,"[Router] Federation: routing SIMPLEMETHODORVARIABLENAME REST invocations transparently to multiple RMs
+This JIRA tracks the design/implementation of the layer for routing SIMPLECLASSNAME requests to the appropriate RM(s) in a federated YARN cluster."
+6,1,YARN-2494,1.0,"Node label manager API and storage implementations
+This JIRA includes APIs and storage implementations of node label manager,
+SIMPLECLASSNAME is an abstract class used to manage labels of nodes in the cluster, it has APIs to query/modify
+ Nodes according to given label.
+ Labels according to given hostname.
+ Add/remove labels.
+ Set labels of nodes in the cluster.
+ Persist/recover changes of labels/labels-on-nodes to/from storage.
+And it has two implementations to store modifications
+ Memory based storage: It will not persist changes, so all labels will be lost when RM restart.
+ SIMPLECLASSNAME based storage: It will persist/recover to/from SIMPLECLASSNAME (like HDFS), and all labels and labels-on-nodes will be recovered upon RM restart."
+6,2,YARN-2744,0.504024476933445,"Under some scenario, it is possible to end up with capacity scheduler configuration that uses labels that no longer exist
+Use the following steps:
+ Ensure default in-memory storage is configured for labels.
+ Define some labels and assign nodes to labels (eg. define two labels and assign both labels to the host on a one host cluster).
+ Invoke SIMPLEMETHODORVARIABLENAME.
+ Modify capacity scheduler to create two top level queues and allow access to the labels from both the queues.
+ Assign appropriate ""label + queue"" specific capacities.
+ Restart resource manager.
+Noticed that RM starts without any issues. The labels are not preserved across restart and thus the capacity-scheduler ends up using labels that are no longer present.
+At this point submitting an application to YARN will not succeed as there are no resources available with the labels."
+6,3,YARN-2496,0.4381925005858552,"Changes for capacity scheduler to support allocate resource respect labels
+This JIRA Includes:
+ Add/parse labels option to METHODORVARIABLENAME similar to other options of queue like capacity/maximum-capacity, etc.
+ Include a ""default-label-expression"" option in queue config, if an app doesn't specify label-expression, ""default-label-expression"" of queue will be used.
+ Check if labels can be accessed by the queue when submit an app with labels-expression to queue or update SIMPLECLASSNAME with label-expression.
+ Check labels on NM when trying to allocate SIMPLECLASSNAME on the NM with label-expression.
+ Respect labels when calculate headroom/user-limit."
+7,1,YARN-3611,1.0,"Support Docker Containers In SIMPLECLASSNAME
+Support Docker Containers In SIMPLECLASSNAME
+SIMPLECLASSNAME provides useful functionality today with respect to localization, cgroups based resource management and isolation for CPU, network, disk etc. as well as security with a well-defined mechanism to execute privileged operations using the container-executor utility. Bringing docker support to SIMPLECLASSNAME lets us use all of this functionality when running docker containers under YARN, while not requiring users and admins to configure and use a different SIMPLECLASSNAME. 
+There are several aspects here that need to be worked through :
+ Mechanism(s) to let clients request docker-specific functionality - we could initially implement this via environment variables without impacting the client API.
+ Security - both docker daemon as well as application.
+ Docker image localization.
+ Running a docker container via container-executor as a specified user.
+ ""Isolate"" the docker container in terms of CPU/network/disk/etc Communicating with and/or signaling the running container (ensure correct pid handling) Figure out workarounds for certain performance-sensitive scenarios like HDFS short-circuit reads All of these need to be achieved without changing the current behavior of SIMPLECLASSNAME"
+7,2,YARN-8643,0.6382806609708288,"Docker image life cycle management on HDFS
+This JIRA is forking an idea proposed in YARN-3854 to manage trusted docker images on HDFS. YARN-3854 is going to focus on rearranging the node manager and container-executor logic to download docker image during file localization phase for better error handling and reporting. The new proposal is to create a docker container which host Docker registry and NFS gateway, and configure docker images to store on HDFS. The docker container can run in YARN framework to serve as privileged or trusted registries.
+FILEPATH describes the components required to create a docker image that can store docker images on HDFS.
+FILEPATH describes the operation to perform to setup a trusted docker registry that write to HDFS."
+7,3,YARN-7224,0.23746061048045375,"Support GPU isolation for docker container
+This patch is to address issues when docker container is being used:
+1. GPU driver and nvidia libraries: If GPU drivers and NV libraries are pre-packaged inside docker image, it could conflict to driver and nvidia-libraries installed on Host OS. An alternative solution is to detect Host OS's installed drivers and devices, mount it when launch docker container. Please refer to \[1\] for more details. 
+2. Image detection: 
+From \[2\], the challenge is: 
+ Mounting user-level driver libraries and device files clobbers the environment of the container, it should be done only when the container is running a GPU application. The challenge here is to determine if a given image will be using the GPU or not. We should also prevent launching containers based on a Docker image that is incompatible with the host NVIDIA driver version, you can find more details on this wiki page.
+3. GPU isolation.
+Proposed solution:
+a. Use nvidia-docker-plugin \[3\] to address issue #1, this is the same solution used by K8S \[4\]. issue #2 could be addressed in a separate JIRA.
+We won't ship nvidia-docker-plugin with out releases and we require cluster admin to preinstall nvidia-docker-plugin to use SIMPLECLASSNAME support on YARN. ""nvidia-docker"" is a wrapper of docker binary which can address #3 as well, however ""nvidia-docker"" doesn't provide same semantics of docker, and it needs to setup additional environments such as PATH/LDLIBRARYPATH to use it. To avoid introducing additional issues, we plan to use nvidia-docker-plugin docker binary approach.
+b. To address GPU driver and nvidia libraries, we uses nvidia-docker-plugin \[3\] to create a volume which includes GPU-related libraries and mount it when docker container being launched. Changes include: 
+ Instead of using METHODORVARIABLENAME, this patch added INLINECODESAMPLE command to c-e and NM Java side. The reason is METHODORVARIABLENAME can only use single volume driver for each launched docker container.
+ Updated METHODORVARIABLENAME and Java side, if a mounted volume is a named volume in docker, skip checking file existence. (Named-volume still need to be added to permitted list of container-FILEPATH).
+C. To address isolation issue:
+We found that, cgroup + docker doesn't work under newer docker version which uses METHODORVARIABLENAME as default runtime. Setting METHODORVARIABLENAME to a cgroup which include any METHODORVARIABLENAME causes docker container cannot be launched.
+Instead this patch passes allowed GPU devices via METHODORVARIABLENAME to docker launch command.
+References:
+\[1\] GITHUBLINK
+\[2\] GITHUBLINK
+\[3\] GITHUBLINK
+\[4\] WEBLINK"
+8,1,YARN-5330,1.0,"SharingPolicy enhancements required to support recurring reservations in SIMPLECLASSNAME
+YARN-5326 proposes adding native support for recurring reservations in the YARN SIMPLECLASSNAME. This JIRA is a sub-task to track the changes required in SIMPLECLASSNAME to accomplish it. Please refer to the design doc in the parent JIRA for details."
+8,2,YARN-5329,1.0,"Placement Agent enhancements required to support recurring reservations in SIMPLECLASSNAME
+YARN-5326 proposes adding native support for recurring reservations in the YARN SIMPLECLASSNAME. This JIRA is a sub-task to track the changes required in SIMPLECLASSNAME to accomplish it. Please refer to the design doc in the parent JIRA for details."
+8,3,YARN-5328,1.0,"Plan/ResourceAllocation data structure enhancements required to support recurring reservations in SIMPLECLASSNAME
+YARN-5326 proposes adding native support for recurring reservations in the YARN SIMPLECLASSNAME. This JIRA is a sub-task to track the changes required in SIMPLECLASSNAME to accomplish it. Please refer to the design doc in the parent JIRA for details."
+9,1,YARN-6875,1.0,"New aggregated log file format for YARN log aggregation.
+T-file is the underlying log format for the aggregated logs in YARN. We have seen several performance issues, especially for very large log files.
+We will introduce a new log format which have better performance for large log files."
+9,2,YARN-2082,1.0,"Support for alternative log aggregation mechanism
+I will post a more detailed design later. Here is the brief summary and would like to get early feedback.
+Problem Statement:
+Current implementation of log aggregation create one HDFS file for each {application, nodemanager }. These files are relative small, in the range of 1-2 MB. In a large cluster with lots of application and many nodemanagers, it ends up creating lots of small files in HDFS. This creates pressure on HDFS NN on the following ways.
+1. It increases NN Memory size. It is mitigated by having history server deletes old log files in HDFS.
+2. Runtime RPC hit on HDFS. Each log aggregation file introduced several NN RPCs such as create, SIMPLEMETHODORVARIABLENAME, complete, rename. When the cluster is busy, such RPC hit has impact on NN performance.
+In addition, to support non-MR applications on YARN, we might need to support aggregation for long running applications.
+Design choices:
+1. Don't aggregate all the logs, as in YARN-221.
+2. Create a dedicated HDFS namespace used only for log aggregation.
+3. Write logs to some key-value store like HBase. HBase's RPC hit on NN will be much less.
+4. Decentralize the application level log aggregation to NMs. All logs for a given application are aggregated first by a dedicated NM before it is pushed to HDFS.
+5. Have NM aggregate logs on a regular basis; each of these log files will have data from different applications and there needs to be some index for quick lookup.
+Proposal:
+1. Make yarn log aggregation pluggable for both read and write path. Note that Hadoop SIMPLECLASSNAME provides an abstraction and we could ask alternative log aggregator implement compatable SIMPLECLASSNAME, but that seems to an overkill.
+2. Provide a log aggregation plugin that write to HBase. The scheme design needs to support efficient read on a per application as well as per applicationcontainer basis; in addition, it shouldn't create hotspot in a cluster where certain users might create more jobs than others. For example, we can use hash($user$applicationId} + containerid as the row key."
+9,3,YARN-11188,1.0,"Only files belong to the first file controller are removed even if multiple log aggregation file controllers are configured
+Log aggregation can be configured to have a comma-separated list of file controllers.
+The current behaviour only removes files that belong to the first file controller.
+This can be problematic. 
+For example, if some user configures IFile as the file controller, and later on changes the file controllers to specify multiple file controllers (eg. value = TFile,IFile) then only the first controller will be considered and the files belong to that controller will be removed, in this case files written by the TFile controller will be removed and the files created with the IFile controller will be kept.
+This behaviour should be changed so that all of the files should be removed if multiple file controllers are enabled.
+ CODE PATH
+1. [SIMPLECLASSNAME$LogDeletionTask#run | GITHUBLINK 
+Let's understand what does this method do.
+VERSIONNUMBER An important bit is to see how the value of the field called 'retentionMillis' is set. In the constructor of SIMPLECLASSNAME, there's an incoming parameter called 'retentionSecs' that is just multiplied by 1000 to have a millisecond value.
+Let's see where 'retentionSecs' is coming from.
+VERSIONNUMBER [SIMPLECLASSNAME#scheduleLogDeletionTask | GITHUBLINK that sets the value of SIMPLEMETHODORVARIABLENAME.
+The config key for this value is 'FILEPATH-METHODORVARIABLENAME-seconds'.
+The javadoc says: ""How long to wait before deleting aggregated logs, -1 disables. Be careful set this too small and you will spam the name node.""
+VERSIONNUMBER Going back to GITHUBLINK, the 'cutOffMillis' value is computed by getting the current time in millis minus the SIMPLEMETHODORVARIABLENAME.
+VERSIONNUMBER The main point of this method is to iterate over the files in the remote root log dir (field called 'remoteRootLogDir') and to check if it is a directory. If so, a new Path is created with that particular directory ([code link | GITHUBLINK
+One more important thing to mention: There's a field called 'suffix' that is added to the remote root log dir path.
+Let's check how the 'remoteRootLogDir' and 'suffix' field get its value as this is crucial to understand how the log dirs are deleted.
+VERSIONNUMBER SIMPLEMETHODORVARIABLENAME is set in the constructor of SIMPLECLASSNAME, [here | GITHUBLINK
+The value is returned by calling METHODORVARIABLENAME().
+The SIMPLECLASSNAME creates the instance of SIMPLECLASSNAME.
+The process of determining the log aggregation file controller is quite messy, let me describe this in detail.
+There are 2 types of file controllers: SIMPLECLASSNAME and SIMPLECLASSNAME
+There's a testcase called [SIMPLECLASSNAME#testLogAggregationFileControllerFactory | #testLogAggregationFileControllerFactory] that shows how the SIMPLECLASSNAME is configured.
+VERSIONNUMBER First, some important configs:
+VERSIONNUMBER Generic config key for the log aggregation file controller class: 
+FILEPATH-METHODORVARIABLENAME-controller..class
+An example real-world config key: 
+FILEPATH-METHODORVARIABLENAME-FILEPATH
+An example real-world config value: FILEPATH
+VERSIONNUMBER Generic config key for the log aggregation file controller's remote app log dir: 
+FILEPATH-aggregation..remote-app-log-dir
+An example real-world config key: FILEPATH-METHODORVARIABLENAME-app-log-dir
+An example real-world config value: FILEPATH/logs/IFile/
+VERSIONNUMBER Generic config key for the log aggregation file controller's remote app log dir suffix: 
+FILEPATH-aggregation..remote-app-log-dir-suffix
+An example real-world config key: 
+FILEPATH-METHODORVARIABLENAME-app-log-dir-suffix
+An example real-world config value: IFile
+VERSIONNUMBER There's one more config called 'FILEPATH-METHODORVARIABLENAME-formats', that can store a comma separated list of file controllers.
+An example value: IFile,TFile
+VERSIONNUMBER Let's examine how the [SIMPLECLASSNAME's contstructor | GITHUBLINK works.
+VERSIONNUMBER There's [an iteration | GITHUBLINK over file controllers.
+VERSIONNUMBER 
+The remote app log dir per file controller is [read from the config | GITHUBLINK
+An example for a config key: FILEPATH-METHODORVARIABLENAME-app-log-dir
+An example real-world value of this config: FILEPATH/logs/IFile/
+VERSIONNUMBER If the specified remote app log dir is null or empty, the remote dir for the particular file controller falls back to the NM's log dir.
+The log dir is either specified by the config 'METHODORVARIABLENAME-app-log-dir' or falls back to the default path '/tmp/logs'.
+This logic is implemented [here | GITHUBLINK
+VERSIONNUMBER Next, the remote app log dir suffix is read [here | GITHUBLINK
+Example config key: FILEPATH-METHODORVARIABLENAME-app-log-dir-suffix
+An example real-world config value: IFile
+If the suffix is null or empty, the suffix is tried to read by the value of config key 'METHODORVARIABLENAME-app-log-dir-suffix' or if it's not specified still, the default prefix will be 'logs'.
+VERSIONNUMBER Now we now the SIMPLEMETHODORVARIABLENAME (/tmp/logs/IFile/) + the suffix (IFile), we just concatenate them and add a hyphen in between, so the final value will be: target/app-logs/IFile/-IFile [TODO]
+VERSIONNUMBER The rest of the method reads the log aggregation file controller's class name and initializes the controller. This is implemented [here | SIMPLEMETHODORVARIABLENAME
+An example config key for the class: 'FILEPATH-METHODORVARIABLENAME-FILEPATH'
+An example value of this config: ""METHODORVARIABLENAME""
+VERSIONNUMBER Next, the controller is created by creating a new instance of the class with reflection.
+VERSIONNUMBER An important bit is to [initialize the controller | GITHUBLINK
+VERSIONNUMBER The initialize method [is implemented in SIMPLECLASSNAME | GITHUBLINK which is an abstract base class for the file controllers.
+VERSIONNUMBER The remote root log dir + the suffix [is read | GITHUBLINK by the same config logic as described above.
+VERSIONNUMBER As a final step, the controller instance is [added to the factory's controllers list | GITHUBLINK
+VERSIONNUMBER Now we know how the SIMPLECLASSNAME works and how it reads the config to create and store the File controller instances.
+Let's jump back to the constructor of METHODORVARIABLENAME#LogDeletionTask.
+The file controller is determined by calling the 'getFileControllerForWrite' method on the SIMPLECLASSNAME instance, [here | GITHUBLINK
+VERSIONNUMBER [The method | GITHUBLINK is quite simple, it just returns the first element from the list, so if multiple log aggregation file controllers were instantiated during the initialization (as per the config), always the first instance will be returned here.
+WE need to jump back to step VERSIONNUMBER and VERSIONNUMBER, where the files are being listed with the help of the abstract SIMPLECLASSNAME implementation [here | GITHUBLINK.
+So we know how the values for 'remoteRootLogDir' and 'suffix' are set as described in detail above.
+VERSIONNUMBER Let's see what the SIMPLEMETHODORVARIABLENAME method does since this is the main call of the loop that lists the log dirs.
+[The method | GITHUBLINK is very simple: It accepts a Path as a parameter (which we know that it is a directory), it lists the dirs from this main directory and iterates over the dirs and [calls SIMPLEMETHODORVARIABLENAME | GITHUBLINK
+VERSIONNUMBER The [deleteAppDirLogs method | GITHUBLINK is quite messy again.
+VERSIONNUMBER Parameters are: 
+SIMPLEMETHODORVARIABLENAME: The 'cutOffMillis' value is computed by getting the current time in millis minus the SIMPLEMETHODORVARIABLENAME that is coming from the configuration.
+If it's set to 2 minutes, the calculated time will be NOW-2 minutes in milliseconds.
+fs: The abstract SIMPLECLASSNAME implementation
+SIMPLEMETHODORVARIABLENAME: Not important for us right now
+SIMPLEMETHODORVARIABLENAME: The directory to clean up
+VERSIONNUMBER The whole method only does anything useful if the directory's modification time < SIMPLEMETHODORVARIABLENAME. What this means in practice is that only the dirs that are modified earlier than the retention period will be touched / deleted.
+VERSIONNUMBER If the app is not terminated, we list the directory and try to remove the log files. Only the log files will be deleted that are having a modification time which is earlier than the retention period.
+[This is the logic | GITHUBLINK that implements this.
+VERSIONNUMBER [The other part of the if condition | GITHUBLINK tries to delete the log dir, but checks if the return value of 'shouldDeleteLogDir' is true, first.
+VERSIONNUMBER Let's check the method [SIMPLECLASSNAME#shouldDeleteLogDir | GITHUBLINK 
+This is basically the same logic as the other retention period based logic that I described above.
+We set SIMPLEMETHODORVARIABLENAME to true by default, then set it to false only if the modification date of the dir itself is later than the timestampt that is defined by the retention period.
+ CONCLUSION
+We just checked the implementation of how the log aggregation file controllers are instantiated and configured.
+Just by reading the code + the logic, I think reading / parsing the configuration is okay.
+What really bothers me is how the file controller instance is getting created by the factory (step VERSIONNUMBER).
+If multiple log aggregation file controllers (TFile + IFile) are configured, always the 0th item (first) will be picked by the factory. This is resulting in the incorrect behaviour so that only one controller's files will be cleaned up.
+As the [SIMPLECLASSNAME#scheduleLogDeletionTask | GITHUBLINK method just creates the SIMPLECLASSNAME instance once and schedules it on a fixed rate with the help of a Timer, there's no distinction in log aggregation File controllers on this abstraction, meaning that only the SIMPLECLASSNAME could return different file controllers."
+10,1,YARN-9414,1.0,"Application Catalog for YARN applications
+YARN native services provides web services API to improve usability of application deployment on Hadoop using collection of docker images. It would be nice to have an application catalog system which provides an editorial and search interface for YARN applications. This improves usability of YARN for manage the life cycle of applications."
+10,2,YARN-5079,1.0,"[Umbrella] Native YARN framework layer for services and beyond
+(See overview doc at YARN-4692, modifying and copy-pasting some of the relevant pieces and sub-section VERSIONNUMBER to track the specific sub-item.)
+(This is a companion to YARN-4793 in our effort to simplify the entire story, but focusing on APIs)
+So far, YARN by design has restricted itself to having a very low-level API that can support any type of application. Frameworks like Apache Hadoop MapReduce, Apache Tez, Apache Spark, Apache REEF, Apache Twill, Apache Helix and others ended up exposing higher level APIs that end-users can directly leverage to build their applications on top of YARN. On the services side, Apache Slider has done something METHODORVARIABLENAME our current attention on making services first-class and simplified, it's time to take a fresh look at how we can make Apache Hadoop YARN support services well out of the box. Beyond the functionality that I outlined in the previous sections in the doc on how SIMPLECLASSNAME can be enhanced to help services, the biggest missing piece is the framework itself. There is a lot of very important functionality that a services' framework can own together with YARN in executing services end-to-METHODORVARIABLENAME this JIRA I propose we look at having a native Apache Hadoop framework for running services natively on YARN."
+10,3,YARN-4793,1.0,"[Umbrella] Simplified API layer for services and beyond
+[See overview doc at YARN-4692, modifying and copy-pasting some of the relevant pieces and sub-section VERSIONNUMBER to track the specific sub-item.]
+Bringing a new service on YARN today is not a simple experience. The APIs of existing frameworks are either too low level (native YARN), require writing new code (for frameworks with programmatic APIs ) or writing a complex spec (for declarative frameworks).In addition to building critical building blocks inside YARN (as part of other efforts at YARN-4692), we should also look to simplifying the user facing story for building services. Experience of projects like Slider building real-life services like HBase, Storm, Accumulo, Solr etc gives us some very good learnings on how simplified APIs for building services will look METHODORVARIABLENAME this end, we should look at a new simple-services API layer backed by REST interfaces. The REST layer can act as a single point of entry for creation and lifecycle management of YARN services. Services here can range from simple single-component apps to the most complex, multi-component applications needing special orchestration METHODORVARIABLENAME should also look at making this a unified REST based entry point for other important features like resource-profile management (YARN-3926), package-definitions' lifecycle-management and service-discovery (YARN-913 / YARN-4757). We also need to flesh out its relation to our present much lower level REST APIs (YARN-1695) in YARN for application-submission and management."
+11,1,YARN-11003,1.0,"Make SIMPLECLASSNAME aware of all (SIMPLECLASSNAME inclusive) allocated resources
+In order to facilitate resource-aware Opportunistic container allocation, we will need to pass allocated container information to CLASSNAME, which in turn gets its information from CLASSNAME.
+However, CLASSNAME currently only holds containers and node utilization based on the actual physical resource utilization, not at the allocated container level.
+This sub-task aims to allow CLASSNAME to be aware of all allocated resources on the node upon a node heartbeat."
+11,2,YARN-9923,1.0,"Introduce SIMPLECLASSNAME interface to support multiple health checker files
+Currently if a SIMPLECLASSNAME is enabled to allocate Docker containers, but the specified binary (SIMPLECLASSNAME in the container-FILEPATH) is missing the container allocation fails with the following error message:
+ NOFORMATBLOCK 
+I suggest to add a property say ""METHODORVARIABLENAME"" to have the following options:
+ STARTUP: setting this option the SIMPLECLASSNAME would not start if Docker binaries are missing or the Docker daemon is not running (the exception is considered FATAL during startup).
+ RUNTIME: would give a more detailed/user-friendly exception in SIMPLECLASSNAME's side (NM logs) if Docker binaries are missing or the daemon is not working. This would also prevent further Docker container allocation as long as the binaries do not exist and the docker daemon is not running.
+ NONE (default): preserving the current behaviour, throwing exception during container allocation, carrying on using the default retry procedure.
+A new interface called CLASSNAME is introduced which is used in the CLASSNAME. Currently existing implementations like CLASSNAME are modified to implement this giving a clear abstraction to the node's health. The CLASSNAME implements this new interface."
+11,3,YARN-5078,1.0,"[Umbrella] SIMPLECLASSNAME health checker improvements
+There have been a bunch of SIMPLECLASSNAME health checker improvement requests in the past.
+Right now, I expect that initially there just need to be a bunch of base functionality added. The most obvious parts are:
+ Finding appropriate measurements of health.
+ Storing measurements as metrics. This should allow easy comparison of good nodes and bad nodes. This should eventually lead to threshold blacklisting/whitelisting.
+ Adding metrics to the SIMPLECLASSNAME UI.
+After this basic functionality is added, we can start consider some enhanced form of SIMPLECLASSNAME health status conditions."

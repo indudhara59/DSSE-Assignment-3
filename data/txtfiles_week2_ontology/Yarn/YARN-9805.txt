@@ -1,0 +1,17 @@
+fine-grained
+synchronization
+synchronize
+ontology_component
+ontology_connector
+updating
+resource
+instead
+read-write
+reentrant
+lock
+fine-grained
+locking
+avoid
+block
+concurrent
+ontology_connector

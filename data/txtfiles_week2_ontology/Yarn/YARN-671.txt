@@ -1,0 +1,7 @@
+add
+ontology_component
+ontology_component
+move
+ontology_component
+ontology_quality_attribute
+state

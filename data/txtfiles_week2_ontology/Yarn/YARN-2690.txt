@@ -1,0 +1,16 @@
+dependent
+ontology_component
+independent
+ontology_component
+type
+lot
+common
+reservation
+ontology_component
+ontology_quality_attribute
+specifically
+configuration
+ready
+ontology_component
+abstract
+configuration

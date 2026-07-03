@@ -1,0 +1,15 @@
+enhance
+decouple
+schedule
+ontology_technology
+ontology_pattern
+enhance
+cs
+decouple
+schedule
+ontology_technology
+ontology_pattern
+prototype
+improve
+ontology_quality_attribute
+significantly

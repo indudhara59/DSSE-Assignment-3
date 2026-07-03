@@ -1,0 +1,14 @@
+{
+  "corpus": "week2_ontology_adjusted",
+  "matrix_shape": [
+    1545,
+    6228
+  ],
+  "topic_count": 8,
+  "alpha": 0.01,
+  "eta": 0.01,
+  "max_iterations": 100,
+  "random_state": 42,
+  "top_words": 20,
+  "perplexity": 756.6121588407001
+}

@@ -1,0 +1,17 @@
+ontology_component
+overload
+locality
+resource
+demand
+present
+ontology_component
+ontology_component
+detect
+ontology_component
+resource
+allocate
+indication
+locality
+schedule
+anywhere
+ontology_component

@@ -1,0 +1,12 @@
+define
+in-memory
+implementation
+design
+doc
+store
+pluggable
+base
+ontology_component
+in-memory
+implementation
+test

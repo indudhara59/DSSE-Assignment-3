@@ -1,0 +1,51 @@
+{
+  "topic_counts": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "alpha": 0.01,
+  "eta": 0.01,
+  "max_iterations": 100,
+  "random_state": 42,
+  "top_words_for_coherence": 20,
+  "best_models": {
+    "baseline": {
+      "best_c_v": {
+        "corpus": "baseline",
+        "topic_count": 6,
+        "c_v": 0.35562503284766916,
+        "u_mass": -1.9630726753257537,
+        "perplexity": 1452.516126083242
+      },
+      "best_u_mass": {
+        "corpus": "baseline",
+        "topic_count": 3,
+        "c_v": 0.3376065294621946,
+        "u_mass": -1.7271062116530693,
+        "perplexity": 1495.7264971395343
+      }
+    },
+    "ontology_adjusted": {
+      "best_c_v": {
+        "corpus": "ontology_adjusted",
+        "topic_count": 8,
+        "c_v": 0.28058391266289645,
+        "u_mass": -3.6186712295481875,
+        "perplexity": 756.6121588407001
+      },
+      "best_u_mass": {
+        "corpus": "ontology_adjusted",
+        "topic_count": 4,
+        "c_v": 0.25670723699327214,
+        "u_mass": -2.622045444461016,
+        "perplexity": 753.51218970052
+      }
+    }
+  }
+}

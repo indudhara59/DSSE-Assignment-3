@@ -1,0 +1,15 @@
+add
+ontology_component
+ontology_technology
+ontology_connector
+support
+resource
+type
+ontology_component
+ontology_quality_attribute
+ontology_technology
+ontology_connector
+support
+resource
+type
+ontology_component

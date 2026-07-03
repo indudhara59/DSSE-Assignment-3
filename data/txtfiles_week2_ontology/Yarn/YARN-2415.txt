@@ -1,0 +1,15 @@
+ontology_connector
+outside
+mr/hdfs
+equivalent
+ontology_quality_attribute
+ontology_component
+test
+mini
+ontology_component
+really
+test
+ontology_component
+ontology_connector
+run
+ontology_technology

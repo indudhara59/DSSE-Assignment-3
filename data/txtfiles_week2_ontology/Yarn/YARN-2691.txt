@@ -1,0 +1,15 @@
+ontology_component
+level
+ontology_technology
+support
+priority
+label
+support
+handle
+application-priority
+label
+ontology_component
+common
+ontology_technology
+support
+ontology_component

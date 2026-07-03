@@ -1,0 +1,17 @@
+shade
+ontology_technology
+jar
+ontology_component
+build
+exist
+shade
+work
+jar
+bit
+ontology_component
+ontology_component
+talk
+resource
+manager
+ontology_technology
+manager

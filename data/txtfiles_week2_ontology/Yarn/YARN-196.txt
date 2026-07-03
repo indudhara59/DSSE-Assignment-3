@@ -1,0 +1,16 @@
+ontology_component
+ontology_quality_attribute
+handle
+ontology_connector
+failure
+ontology_component
+start
+ontology_component
+start
+start
+ontology_component
+ontology_component
+shut
+follow
+error
+formattedloggingoutput

@@ -1,0 +1,12 @@
+public
+ontology_technology
+ontology_component
+master
+ontology_component
+webservices
+and/or
+ui
+common
+ontology_requirement
+re-used
+ecosystem

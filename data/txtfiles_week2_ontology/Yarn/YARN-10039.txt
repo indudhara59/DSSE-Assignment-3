@@ -1,0 +1,13 @@
+allow
+disable
+ontology_component
+submission
+ontology_technology
+ontology_component
+introduce
+configuration
+allow
+disable
+filepath/new-application
+post
+ontology_component

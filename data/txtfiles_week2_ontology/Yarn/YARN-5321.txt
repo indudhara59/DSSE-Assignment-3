@@ -1,0 +1,13 @@
+yarn-3368
+add
+resource
+usage
+ontology_component
+ontology_technology
+manager
+ontology_component
+understand
+distribution
+resource
+allocate
+ontology_component

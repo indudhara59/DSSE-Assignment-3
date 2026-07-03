@@ -1,0 +1,13 @@
+stateless
+ontology_requirement
+implementation
+track
+ontology_requirement
+decide
+ontology_connector
+maintain
+substantial
+state
+decissions
+eg
+broadcast

@@ -1,0 +1,11 @@
+attribute
+manager
+store
+ontology_technology
+attribute
+ontology_component
+similar
+centralize
+manager
+ontology_technology
+attribute

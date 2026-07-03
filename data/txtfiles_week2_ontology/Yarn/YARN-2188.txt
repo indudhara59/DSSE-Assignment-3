@@ -1,0 +1,17 @@
+ontology_component
+ontology_component
+ontology_pattern
+manager
+ontology_connector
+ontology_component
+ontology_component
+ontology_connector
+ontology_pattern
+manager
+ontology_component
+responsible
+handle
+ontology_component
+ontology_connector_data
+release
+resource

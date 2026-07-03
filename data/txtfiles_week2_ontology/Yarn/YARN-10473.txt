@@ -1,0 +1,16 @@
+ontology_connector
+ontology_component
+group
+manager
+relate
+ontology_technology
+ontology_connector
+ontology_component
+group
+manager
+create
+ontology_connector_data
+terminate
+ontology_component
+group
+ontology_technology

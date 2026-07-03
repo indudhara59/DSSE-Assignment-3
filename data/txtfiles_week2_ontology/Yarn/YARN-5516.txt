@@ -1,0 +1,14 @@
+add
+ontology_technology
+ontology_technology
+support
+recur
+reservation
+yarn-5516
+ontology_connector
+ontology_technology
+ontology_technology
+reservation
+ontology_component
+support
+periodicity

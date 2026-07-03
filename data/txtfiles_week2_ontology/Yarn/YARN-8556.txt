@@ -1,0 +1,16 @@
+support
+dynamic
+ontology_requirement
+update
+capacity
+ontology_component
+ontology_quality_attribute
+enable
+disable
+modify
+ontology_technology
+sort
+ontology_requirement
+queue
+dynamically
+refreshable

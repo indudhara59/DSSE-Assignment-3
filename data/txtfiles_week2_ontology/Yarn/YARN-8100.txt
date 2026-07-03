@@ -1,0 +1,17 @@
+support
+ontology_technology
+ontology_component
+query
+ontology_component
+attribute
+attribute
+ontology_technology
+add
+ontology_technology
+queue
+ontology_component
+ontology_technology
+attribute
+attribute
+ontology_technology
+query

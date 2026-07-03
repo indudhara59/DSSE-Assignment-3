@@ -1,0 +1,12 @@
+add
+ontology_technology
+fetch
+ontology_technology
+attribute
+ontology_connector_data
+add
+node/host
+attribute
+mapping
+ontology_component
+ontology_technology

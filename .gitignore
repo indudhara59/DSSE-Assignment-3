@@ -4,6 +4,8 @@ __pycache__/
 
 # Local Python/Rust setup
 .venv/
+.venv312/
+.cache/
 external/
 
 # Temporary files

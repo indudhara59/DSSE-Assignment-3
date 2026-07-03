@@ -1,0 +1,10 @@
+support
+miss
+command
+status
+kill
+present
+id
+mapreduce-3793
+list-apps
+nodes-report

@@ -1,0 +1,11 @@
+create
+common
+ontology_component
+create
+remove
+duplicate
+code
+pattern
+create
+ontology_connector
+ontology_component

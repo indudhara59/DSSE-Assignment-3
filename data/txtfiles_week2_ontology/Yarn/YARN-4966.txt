@@ -1,0 +1,16 @@
+improve
+ontology_requirement
+fetch
+ontology_component
+ontology_requirement
+specify
+finish
+ontology_component
+ontology_connector
+ontology_component
+ontology_requirement
+specify
+ontology_technology
+id
+enable
+methodorvariablename-methodorvariablename-application-methodorvariablename

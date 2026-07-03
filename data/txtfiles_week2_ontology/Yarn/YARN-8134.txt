@@ -1,0 +1,17 @@
+support
+specify
+ontology_technology
+resource
+sls
+present
+ontology_technology
+resource
+sls
+add
+capability
+add
+different
+resource
+different
+ontology_technology
+sls

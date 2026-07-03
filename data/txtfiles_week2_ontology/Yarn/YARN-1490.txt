@@ -1,0 +1,14 @@
+ontology_component
+optionally
+kill
+ontology_component
+exit
+enable
+work-preserving
+restart
+ontology_component
+choose
+reconnect
+old
+run
+ontology_component

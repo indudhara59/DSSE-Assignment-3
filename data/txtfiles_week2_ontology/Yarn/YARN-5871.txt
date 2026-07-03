@@ -1,0 +1,12 @@
+add
+support
+reservation-based
+ontology_connector
+add
+ontology_requirement
+ontology_connector
+reservation
+ontology_connector
+ontology_component
+reservation
+place

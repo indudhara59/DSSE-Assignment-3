@@ -1,0 +1,12 @@
+{
+  "input": "data\\processed\\yarn_text_cleaned.jsonl",
+  "issue_count": 1545,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimensions": 384,
+  "random_state": 42,
+  "min_topic_size": 30,
+  "min_samples": 10,
+  "topic_count_excluding_outliers": 12,
+  "outlier_count": 496,
+  "outlier_percent": 32.103559870550164
+}

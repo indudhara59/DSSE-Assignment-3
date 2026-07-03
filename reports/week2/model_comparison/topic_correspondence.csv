@@ -1,0 +1,13 @@
+bertopic_topic,bertopic_label,bertopic_issue_count,closest_lda_topic,closest_lda_label,issue_intersection,issue_jaccard,relationship,rationale
+0,Queue configuration and scheduling,155,3,Queue scheduling and capacity policies,111,0.3592233009708738,shared/specialized,BERTopic isolates the queue/capacity part of LDA scheduling.
+1,Timeline service data and storage,149,4,Service frameworks and APIs,83,0.20194647201946472,shared/specialized,Timeline services appear inside LDA's broader services/API topic.
+2,Client APIs and compatibility,127,4,Service frameworks and APIs,45,0.1053864168618267,shared/specialized,Client and REST/web API issues align with LDA services/APIs.
+3,Container recovery and restart,127,1,Cluster coordination and container lifecycle,71,0.18489583333333334,shared/specialized,Container recovery/restart is a specific lifecycle/coordination cluster.
+4,Opportunistic container scheduling,105,6,Resource requests and hardware allocation,33,0.09455587392550144,shared/specialized,Opportunistic allocation is a specific resource-allocation cluster.
+5,Federation routing and subclusters,82,,,0,,BERTopic-specific,Federation routing emerges as a distinct BERTopic cluster but not a distinct LDA topic.
+6,Node labels and placement constraints,67,6,Resource requests and hardware allocation,26,0.08176100628930817,shared/specialized,Labels and placement constraints specialize resource allocation.
+7,Docker execution and isolation,61,5,Container runtime and local execution,25,0.17123287671232876,shared/specialized,Docker execution directly matches the LDA runtime/isolation topic.
+8,Reservations and application priority,50,3,Queue scheduling and capacity policies,14,0.046511627906976744,shared/specialized,Reservations and priority are scheduler policy mechanisms.
+9,Log aggregation and files,47,2,"Logging, files and operational data",30,0.12658227848101267,shared/specialized,Log aggregation directly matches LDA logging/files.
+10,YARN services and application catalog,40,4,Service frameworks and APIs,19,0.05191256830601093,shared/specialized,Native YARN services and catalog issues match services/APIs.
+11,Node health and resource information,39,1,Cluster coordination and container lifecycle,9,0.025139664804469275,shared/specialized,Node health and resource information support lifecycle coordination.

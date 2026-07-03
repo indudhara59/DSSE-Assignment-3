@@ -1,0 +1,16 @@
+ontology_technology
+update
+lifetime
+ontology_component
+yarn-4205
+ontology_pattern
+lifetime
+ontology_component
+ontology_pattern
+require
+add
+ontology_component
+ontology_technology
+update
+lifetime
+ontology_component

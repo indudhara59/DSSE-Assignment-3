@@ -1,0 +1,380 @@
+topic,topic_label,representative_rank,issue_key,dominant_probability,summary,description
+1,Cluster coordination and container lifecycle,1,YARN-3922,0.9994794919841761, Introduce adaptive heartbeat between RM and NM,"Currently, the communication between RM and NM are based on pull-based heartbeat protocol. Along with the NM heartbeat, it updates the status of containers (i.e. FINISHED container). This also updates the RM’s view of available resource and triggers scheduling. How frequently the NM sends the heartbeat will impact the task throughput and latency of YARN scheduler.  Although the heartbeat interval can be configured in yarn-stie.xml, it will increase the load of RM and bring unnecessary overhead if the interval is configured too short. 
+
+We propose the adaptive heartbeat between RM and NM to achieve a balance between updating NM’s info promptly and minimizing the overhead of extra heartbeats. With adaptive heartbeat, NM still honors the current heartbeat interval and sends the heartbeat regularly. However, a heartbeat will be triggered as soon as any container status is changed.  Also a minimum interval can be configured to prevent NM from sending heartbeat too frequently.
+"
+1,Cluster coordination and container lifecycle,2,YARN-3923,0.9994627122286691,Introduce adaptive heartbeat between RM and AM,"Currently, the communication between RM and AM are based on pull-based heartbeat protocol. Along with AM heartbeat, AM sends the container requests to RM and retrieves the new allocated containers. Also, it will update RM's view of resource requests of applications. How frequently AM sends the heartbeat will impact the task throughput and latency of YARN scheduler.  Although the heartbeat interval can be configured in yarn-stie.xml (mapred-site.xml for MR AppMaster), if it is configured too short, it will increase the load of RM and bring unnecessary overhead. 
+
+We propose the adaptive heartbeat between RM and AM to achieve a balance between updating AM's info promptly and minimizing the overhead of extra heartbeats. With adaptive heartbeat, AM still honors the current heartbeat interval and sends the heartbeat regularly. However, a heartbeat is triggered as soon as a container request is made. To prevent AM sending heartbeat too frequently, a minimum interval can be used to throttle the frequency of heartbeat."
+1,Cluster coordination and container lifecycle,3,YARN-7790,0.9994190099930276,Improve Capacity Scheduler Async Scheduling to better handle node failures,"This is not a new issue but async scheduling makes it worse:
+
+In sync scheduling, if an AM container allocated to a node, it assumes node just heartbeat to RM, and AM launcher will connect NM to launch the container. Even though it is possible that NM crashes after the heartbeat, which causes AM hangs for a while. But it is related rare.
+
+In async scheduling world, multiple AM containers can be placed on a problematic NM, which could cause application hangs easily. Discussed with [~sunilg] and [~jianhe] , we need one fix:
+
+When async scheduling enabled:
+ - Skip node which missed X node heartbeat.
+
+And in addition, it's better to reduce wait time by setting following configs to earlier fail a container being launched at an NM with connectivity issue.
+{code:java}
+RetryPolicy retryPolicy =
+    createRetryPolicy(conf,
+      YarnConfiguration.CLIENT_NM_CONNECT_MAX_WAIT_MS,
+      YarnConfiguration.DEFAULT_CLIENT_NM_CONNECT_MAX_WAIT_MS,
+      YarnConfiguration.CLIENT_NM_CONNECT_RETRY_INTERVAL_MS,
+      YarnConfiguration.DEFAULT_CLIENT_NM_CONNECT_RETRY_INTERVAL_MS);
+{code}
+
+The second part is not covered by the patch."
+2,"Logging, files and operational data",1,YARN-11188,0.9999362293702013,Only files belong to the first file controller are removed even if multiple log aggregation file controllers are configured,"Log aggregation can be configured to have a comma-separated list of file controllers.
+The current behaviour only removes files that belong to the first file controller.
+This can be problematic. 
+For example, if some user configures IFile as the file controller, and later on changes the file controllers to specify multiple file controllers (e.g. value = TFile,IFile) then only the first controller will be considered and the files belong to that controller will be removed, in this case files written by the TFile controller will be removed and the files created with the IFile controller will be kept.
+This behaviour should be changed so that all of the files should be removed if multiple file controllers are enabled.
+
+h2. CODE PATH
+----
+1. [AggregatedLogDeletionService$LogDeletionTask#run|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L82-L108]: 
+Let's understand what does this method do.
+
+1.1 An important bit is to see how the value of the field called 'retentionMillis' is set. In the constructor of LogDeletionTask, there's an incoming parameter called 'retentionSecs' that is just multiplied by 1000 to have a millisecond value.
+Let's see where 'retentionSecs' is coming from.
+
+1.2 [AggregatedLogDeletionService#scheduleLogDeletionTask|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L258-L283] that sets the value of retentionSecs.
+The config key for this value is 'yarn.log-aggregation.retain-seconds'.
+The javadoc says: ""How long to wait before deleting aggregated logs, -1 disables. Be careful set this too small and you will spam the name node.""
+
+1.3 Going back to [https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L82-L108], the 'cutOffMillis' value is computed by getting the current time in millis minus the retentionMillis.
+
+1.4 The main point of this method is to iterate over the files in the remote root log dir (field called 'remoteRootLogDir') and to check if it is a directory. If so, a new Path is created with that particular directory ([code link|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L90-L96]).
+One more important thing to mention: There's a field called 'suffix' that is added to the remote root log dir path.
+Let's check how the 'remoteRootLogDir' and 'suffix' field get its value as this is crucial to understand how the log dirs are deleted.
+
+1.5 remoteRootLogDir is set in the constructor of LogDeletionTask, [here|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L77].
+The value is returned by calling fileController.getRemoteRootLogDir().
+The LogAggregationFileControllerFactory creates the instance of LogAggregationFileController.
+----
+*The process of determining the log aggregation file controller is quite messy, let me describe this in detail.*
+*There are 2 types of file controllers: LogAggregationIndexedFileController and LogAggregationTFileController*
+*There's a testcase called [TestLogAggregationFileControllerFactory#testLogAggregationFileControllerFactory|#testLogAggregationFileControllerFactory] that shows how the LogAggregationFileControllerFactory is configured.*
+
+2.1 First, some important configs:
+
+2.1.1 Generic config key for the log aggregation file controller class: 
+yarn.log-aggregation.file-controller.<controllerName>.class
+
+An example real-world config key: 
+yarn.log-aggregation.file-controller.IFile.class
+An example real-world config value: LogAggregationFileController.class
+
+2.1.2 Generic config key for the log aggregation file controller's remote app log dir: 
+yarn.log-aggregation.<controllerName>.remote-app-log-dir
+
+An example real-world config key: yarn.log-aggregation.IFile.remote-app-log-dir
+
+An example real-world config value: /tmp/logs/IFile/
+
+2.1.3 Generic config key for the log aggregation file controller's remote app log dir suffix: 
+yarn.log-aggregation.<controllerName>.remote-app-log-dir-suffix
+
+An example real-world config key: 
+yarn.log-aggregation.IFile.remote-app-log-dir-suffix
+
+An example real-world config value: IFile
+
+2.1.4 There's one more config called 'yarn.log-aggregation.file-formats', that can store a comma separated list of file controllers.
+An example value: IFile,TFile
+
+2.2 Let's examine how the [LogAggregationFileControllerFactory's contstructor|https://github.com/apache/hadoop/blob/c9a174a260577f6c0ff6ef1594eea1cb19d63012/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileControllerFactory.java#L63-L80] works.
+
+2.2.1 There's [an iteration|https://github.com/apache/hadoop/blob/c9a174a260577f6c0ff6ef1594eea1cb19d63012/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileControllerFactory.java#L69] over file controllers.
+
+2.2.2 
+The remote app log dir per file controller is [read from the config|https://github.com/apache/hadoop/blob/c9a174a260577f6c0ff6ef1594eea1cb19d63012/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileControllerFactory.java#L196-L216]
+An example for a config key: yarn.log-aggregation.IFile.remote-app-log-dir
+An example real-world value of this config: /tmp/logs/IFile/
+
+2.2.3 If the specified remote app log dir is null or empty, the remote dir for the particular file controller falls back to the NM's log dir.
+The log dir is either specified by the config 'yarn.nodemanager.remote-app-log-dir' or falls back to the default path '/tmp/logs'.
+This logic is implemented [here|https://github.com/apache/hadoop/blob/c9a174a260577f6c0ff6ef1594eea1cb19d63012/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileControllerFactory.java#L208-L215]
+
+2.2.4 Next, the remote app log dir suffix is read [here|https://github.com/apache/hadoop/blob/c9a174a260577f6c0ff6ef1594eea1cb19d63012/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileControllerFactory.java#L225-L232].
+
+Example config key: yarn.log-aggregation.IFile.remote-app-log-dir-suffix
+An example real-world config value: IFile
+
+If the suffix is null or empty, the suffix is tried to read by the value of config key 'yarn.nodemanager.remote-app-log-dir-suffix' or if it's not specified still, the default prefix will be 'logs'.
+
+2.2.5 Now we now the remoteDir (/tmp/logs/IFile/) + the suffix (IFile), we just concatenate them and add a hyphen in between, so the final value will be: target/app-logs/IFile/-IFile [TODO]
+
+2.2.6 The rest of the method reads the log aggregation file controller's class name and initializes the controller. This is implemented [here|hhttps://github.com/apache/hadoop/blob/c9a174a260577f6c0ff6ef1594eea1cb19d63012/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileControllerFactory.java#L82-L95].
+
+An example config key for the class: 'yarn.log-aggregation.file-controller.IFile.class'
+
+An example value of this config: ""org.apache.hadoop.yarn.logaggregation.filecontroller.ifile.LogAggregationIndexedFileController""
+
+2.2.7 Next, the controller is created by creating a new instance of the class with reflection.
+
+2.2.8 An important bit is to [initialize the controller|https://github.com/apache/hadoop/blob/c9a174a260577f6c0ff6ef1594eea1cb19d63012/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileControllerFactory.java#L77]
+
+2.2.9 The initialize method [is implemented in LogAggregationFileController|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileController.java#L121-L140], which is an abstract base class for the file controllers.
+
+2.2.10 The remote root log dir + the suffix [is read|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileController.java#L136-L137] by the same config logic as described above.
+
+2.2.11 As a final step, the controller instance is [added to the factory's controllers list|https://github.com/apache/hadoop/blob/c9a174a260577f6c0ff6ef1594eea1cb19d63012/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileControllerFactory.java#L78]
+
+2.2.3 Now we know how the LogAggregationFileControllerFactory works and how it reads the config to create and store the File controller instances.
+Let's jump back to the constructor of org.apache.hadoop.yarn.logaggregation.AggregatedLogDeletionService.LogDeletionTask#LogDeletionTask.
+The file controller is determined by calling the 'getFileControllerForWrite' method on the LogAggregationFileControllerFactory instance, [here|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L75].
+
+2.2.4 [The method|https://github.com/apache/hadoop/blob/c9a174a260577f6c0ff6ef1594eea1cb19d63012/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/filecontroller/LogAggregationFileControllerFactory.java#L128] is quite simple, it just returns the first element from the list, so if multiple log aggregation file controllers were instantiated during the initialization (as per the config), always the first instance will be returned here.
+----
+*WE need to jump back to step 1.4 and 1.5, where the files are being listed with the help of the abstract FileSystem implementation [here|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L93-L97].*
+
+*So we know how the values for 'remoteRootLogDir' and 'suffix' are set as described in detail above.*
+----
+1.6 Let's see what the deleteOldLogDirsFrom method does since this is the main call of the loop that lists the log dirs.
+[The method|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L110-L122] is very simple: It accepts a Path as a parameter (which we know that it is a directory), it lists the dirs from this main directory and iterates over the dirs and [calls deleteAppDirLogs|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L120].
+
+1.7 The [deleteAppDirLogs method|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L124-L165] is quite messy again.
+
+1.7.1 Parameters are: 
+cutOffMillis: The 'cutOffMillis' value is computed by getting the current time in millis minus the retentionMillis that is coming from the configuration.
+If it's set to 2 minutes, the calculated time will be NOW-2 minutes in milliseconds.
+fs: The abstract FileSystem implementation
+rmClient: Not important for us right now
+appDir: The directory to clean up
+
+1.7.2 The whole method only does anything useful if the directory's modification time < cutOffMillis. What this means in practice is that only the dirs that are modified earlier than the retention period will be touched / deleted.
+
+1.7.3 If the app is not terminated, we list the directory and try to remove the log files. Only the log files will be deleted that are having a modification time which is earlier than the retention period.
+[This is the logic|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L133-L152] that implements this.
+
+1.7.4 [The other part of the if condition|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L152-L160] tries to delete the log dir, but checks if the return value of 'shouldDeleteLogDir' is true, first.
+
+1.7.5 Let's check the method [AggregatedLogDeletionService.LogDeletionTask#shouldDeleteLogDir|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L167-L182]: 
+This is basically the same logic as the other retention period based logic that I described above.
+We set shouldDelete to true by default, then set it to false only if the modification date of the dir itself is later than the timestampt that is defined by the retention period.
+----
+h2. CONCLUSION
+
+*We just checked the implementation of how the log aggregation file controllers are instantiated and configured.*
+*Just by reading the code + the logic, I think reading / parsing the configuration is okay.*
+*What really bothers me is how the file controller instance is getting created by the factory (step 2.2.3).*
+*If multiple log aggregation file controllers (TFile + IFile) are configured, always the 0th item (first) will be picked by the factory. This is resulting in the incorrect behaviour so that only one controller's files will be cleaned up.*
+
+*As the [AggregatedLogDeletionService#scheduleLogDeletionTask|https://github.com/apache/hadoop/blob/d336227e5c63a70db06ac26697994c96ed89d230/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/logaggregation/AggregatedLogDeletionService.java#L258-L277] method just creates the LogDeletionTask instance once and schedules it on a fixed rate with the help of a Timer, there's no distinction in log aggregation File controllers on this abstraction, meaning that only the LogAggregationFileControllerFactory could return different file controllers.*"
+2,"Logging, files and operational data",2,YARN-9098,0.9996095580196784,Separate mtab file reader code and cgroups file system hierarchy parser code from CGroupsHandlerImpl and ResourceHandlerModule,"Separate mtab file reader code and cgroups file system hierarchy parser code from CGroupsHandlerImpl and ResourceHandlerModule
+
+CGroupsHandlerImpl has a method parseMtab that parses an mtab file and stores cgroups data.
+CGroupsLCEResourcesHandler also has a method with the same name, with identical code.
+The parser code should be extracted from these places and be added in a new class as this is a separate responsibility.
+As the output of the file parser is a Map<String, Set<String>>, it's better to encapsulate it in a domain object, named 'CGroupsMountConfig' for instance.
+
+
+ResourceHandlerModule has a method named parseConfiguredCGroupPath, that is responsible for producing the same results (Map<String, Set<String>>) to store cgroups data, it does not operate on mtab file, but looking at the filesystem for cgroup settings. As the output is the same, CGroupsMountConfig should be used here, too.
+Again, this could should not be part of ResourceHandlerModule as it is a different responsibility.
+
+One more thing which is strongly related to the methods above is CGroupsHandlerImpl.initializeFromMountConfig: This method processes the result of a parsed mtab file or a parsed cgroups filesystem data and stores file system paths for all available controllers. This method invokes findControllerPathInMountConfig, which is a duplicated in CGroupsHandlerImpl and CGroupsLCEResourcesHandler, so it should be moved to a single place. To store filesystem path and controller mappings, a new domain object could be introduced."
+2,"Logging, files and operational data",3,YARN-10444,0.9993426242440169,Node Manager to use openFile() with whole-file read policy for localizing files.,"
+HADOOP-16202 adds standard options for declaring the read/seek
+Policy when reading a file. These should be set to sequential IO
+When localising resources, so that if the default/cluster settings
+For a file system are optimized for random IO, artifact downloads
+are still read at the maximum speed possible (one big GET to the EOF).
+
+Most of this happens in hadoop-common, but some tuning of FSDownload
+can assist
+
+* tar/jar download must also be sequential
+* if the FileStatus is passed around, that can be used
+  in the open request to skip checks when loading the file.
+  
+Together this can save 3 HEAD requests per resource, with the sequential
+IO avoiding any splitting of the big read into separate block GETs"
+3,Queue scheduling and capacity policies,1,YARN-2026,0.9998062466093157,Fair scheduler: Consider only active queues for computing fairshare,"Problem1- While using hierarchical queues in fair scheduler,there are few scenarios where we have seen a leaf queue with least fair share can take majority of the cluster and starve a sibling parent queue which has greater weight/fair share and preemption doesn’t kick in to reclaim resources.
+
+The root cause seems to be that fair share of a parent queue is distributed to all its children irrespective of whether its an active or an inactive(no apps running) queue. Preemption based on fair share kicks in only if the usage of a queue is less than 50% of its fair share and if it has demands greater than that. When there are many queues under a parent queue(with high fair share),the child queue’s fair share becomes really low. As a result when only few of these child queues have apps running,they reach their *tiny* fair share quickly and preemption doesn’t happen even if other leaf queues(non-sibling) are hogging the cluster.
+
+This can be solved by dividing fair share of parent queue only to active child queues.
+
+Here is an example describing the problem and proposed solution:
+root.lowPriorityQueue is a leaf queue with weight 2
+root.HighPriorityQueue is parent queue with weight 8
+root.HighPriorityQueue has 10 child leaf queues : root.HighPriorityQueue.childQ(1..10)
+
+Above config,results in root.HighPriorityQueue having 80% fair share
+and each of its ten child queue would have 8% fair share. Preemption would happen only if the child queue is <4% (0.5*8=4). 
+
+Lets say at the moment no apps are running in any of the root.HighPriorityQueue.childQ(1..10) and few apps are running in root.lowPriorityQueue which is taking up 95% of the cluster.
+Up till this point,the behavior of FS is correct.
+
+Now,lets say root.HighPriorityQueue.childQ1 got a big job which requires 30% of the cluster. It would get only the available 5% in the cluster and preemption wouldn't kick in since its above 4%(half fair share).This is bad considering childQ1 is under a highPriority parent queue which has *80% fair share*.
+
+Until root.lowPriorityQueue starts relinquishing containers,we would see the following allocation on the scheduler page:
+*root.lowPriorityQueue = 95%*
+*root.HighPriorityQueue.childQ1=5%*
+
+This can be solved by distributing a parent’s fair share only to active queues.
+
+So in the example above,since childQ1 is the only active queue
+under root.HighPriorityQueue, it would get all its parent’s fair share i.e. 80%.
+This would cause preemption to reclaim the 30% needed by childQ1 from root.lowPriorityQueue after fairSharePreemptionTimeout seconds.
+
+Problem2 - Also note that similar situation can happen between root.HighPriorityQueue.childQ1 and root.HighPriorityQueue.childQ2,if childQ2 hogs the cluster. childQ2 can take up 95% cluster and childQ1 would be stuck at 5%,until childQ2 starts relinquishing containers. We would like each of childQ1 and childQ2 to get half of root.HighPriorityQueue  fair share ie 40%,which would ensure childQ1 gets upto 40% resource if needed through preemption."
+3,Queue scheduling and capacity policies,2,YARN-8468,0.9996970798497516,Enable the use of queue based maximum container allocation limit and implement it in FairScheduler,"When using any scheduler, you can use ""yarn.scheduler.maximum-allocation-mb"" to limit the overall size of a container. This applies globally to all containers and cannot be limited by queue or and is not scheduler dependent.
+
+The goal of this ticket is to allow this value to be set on a per queue basis.
+
+The use case: User has two pools, one for ad hoc jobs and one for enterprise apps. User wants to limit ad hoc jobs to small containers but allow enterprise apps to request as many resources as needed. Setting yarn.scheduler.maximum-allocation-mb sets a default value for maximum container size for all queues and setting maximum resources per queue with “maxContainerResources” queue config value.
+NOTE: ""maxContainerResources"" has been changed to ""maxContainerAllocation"" as per the review comments.
+
+Suggested solution:
+
+All the infrastructure is already in the code. We need to do the following:
+ * add the setting to the queue properties for all queue types (parent and leaf), this will cover dynamically created queues.
+ * if we set it on the root we override the scheduler setting and we should not allow that.
+ * make sure that queue resource cap can not be larger than scheduler max resource cap in the config.
+ * implement getMaximumResourceCapability(String queueName) in the FairScheduler
+ * implement getMaximumResourceCapability(String queueName) in both FSParentQueue and FSLeafQueue as follows
+ * expose the setting in the queue information in the RM web UI.
+ * expose the setting in the metrics etc for the queue.
+ * Enforce the use of queue based maximum allocation limit if it is available, if not use the general scheduler level setting
+ ** Use it during validation and normalization of requests in scheduler.allocate, app submit and resource request"
+3,Queue scheduling and capacity policies,3,YARN-9116,0.9993338662403405,Capacity Scheduler: implements queue level maximum-allocation inheritance,"YARN-1582 adds the support of maximum-allocation-mb configuration per queue which is targeting to support larger container features on dedicated queues (larger maximum-allocation-mb/maximum-allocation-vcores for such queue) . While to achieve larger container configuration, we need to increase the global maximum-allocation-mb/maximum-allocation-vcores (e.g. 120G/256) and then override those configurations with desired values on the queues since queue configuration can't be larger than cluster configuration. There are many queues in the system and if we forget to configure such values when adding a new queue, then such queue gets default 120G/256 which typically is not what we want.  
+
+We can come up with a queue-default configuration (set to normal queue configuration like 16G/8), so the leaf queues gets such values by default.
+
+
+
+"
+4,Service frameworks and APIs,1,YARN-4793,0.9996690056931019,[Umbrella] Simplified API layer for services and beyond,"[See overview doc at YARN-4692, modifying and copy-pasting some of the relevant pieces and sub-section 3.3.2 to track the specific sub-item.]
+
+Bringing a new service on YARN today is not a simple experience. The APIs of existing frameworks are either too low­ level (native YARN), require writing new code (for frameworks with programmatic APIs ) or writing a complex spec (for declarative frameworks).
+
+In addition to building critical building blocks inside YARN (as part of other efforts at YARN-4692), we should also look to simplifying the user facing story for building services. Experience of projects like Slider building real-­life services like HBase, Storm, Accumulo, Solr etc gives us some very good learnings on how simplified APIs for building services will look like.
+
+To this end, we should look at a new simple-services API layer backed by REST interfaces. The REST layer can act as a single point of entry for creation and lifecycle management of YARN services. Services here can range from simple single-­component apps to the most complex, multi­-component applications needing special orchestration needs.
+
+We should also look at making this a unified REST based entry point for other important features like resource­-profile management (YARN-3926), package-definitions' lifecycle­-management and service­-discovery (YARN-913 / YARN-4757). We also need to flesh out its relation to our present much ­lower level REST APIs (YARN-1695) in YARN for application-­submission and management."
+4,Service frameworks and APIs,2,YARN-2948,0.9995869816619853,Provide Read Write REST view of YARN registry and client compatible with existing Registry API,"The YARN registry implementation in hadoop 2.6 implemented the core ZK client of the registry API; a client library needing no servers other than the ZK quorum. This has good availability, but does not work outside the cluster (unless ZK is accessible). It also uses ZK's SASL client which is somewhat fiddly (you need to set system properties for it to work)
+
+For remote/long haul access we need a REST equivalent, one that proxies. This REST service is also needed to work with clients in other languages.
+
+
+This issue proposes
+# implementing a web application to offer read access to the registry to all
+# to support write access to authenticated users (with access restricted to their part of the /users tree)
+# providing an implementation of {{RegistryOperations}} which uses this API, offering authenticated and unauthenticated access to the REST service.
+# extending the RM to optionally support this.
+
+The registry client API has been designed from the outset to work with REST APIs: a potentially connectionless Yarn service with simple put/get/delete operations; the naming scheme also chosen for REST paths as well as DNS. 
+"
+4,Service frameworks and APIs,3,YARN-8571,0.9994322053145579,Validate service principal format prior to launching yarn service,"Hadoop client and server interaction is designed to validate the service principal before RPC request is permitted.  In YARN service, the same security model is enforced to prevent replay attack.   However, end user might submit JSON that looks like this to YARN service REST API:
+
+{code}
+{
+  ""name"": ""sleeper-service"",
+  ""version"": ""1.0.0"",
+  ""components"" :
+  [
+    {
+      ""name"": ""sleeper"",
+      ""number_of_containers"": 2,
+      ""launch_command"": ""sleep 900000"",
+      ""resource"": {
+        ""cpus"": 1,
+        ""memory"": ""256""
+      }
+    }
+  ],
+  ""kerberos_principal"" : {
+    ""principal_name"" : ""ambari-qa@EXAMPLE.COM"",
+    ""keytab"" : ""file:///etc/security/keytabs/smokeuser.headless.keytab""
+  }
+}
+{code}
+
+The kerberos principal is end user kerberos principal instead of service principal.  This does not work properly because YARN service application master requires to run with a service principal to communicate with YARN CLI client via Hadoop RPC.  Without breaking Hadoop security design in this JIRA, it might be in our best interest to validate principal_name during submission, and report error message when someone tries to run YARN service with user principal.
+"
+5,Container runtime and local execution,1,YARN-1983,0.998914459400781,Support heterogeneous container types at runtime on YARN,"Different container types (default, LXC, docker, VM box, etc.) have different semantics on isolation of security, namespace/env, performance, etc.
+Per discussions in YARN-1964, we have some good thoughts on supporting different types of containers running on YARN and specified by application at runtime which largely enhance YARN's flexibility to meet heterogenous app's requirement on isolation at runtime."
+5,Container runtime and local execution,2,YARN-10547,0.9988112220637182,Decouple job parsing logic from SLSRunner,"SLSRunner has too many responsibilities.
+One of them is to parse the job details from the SLS input formats and launch the AMs and task containers.
+As a first step, the job parser logic could be decoupled from this class.
+
+There are 3 types of inputs: 
+- SLS trace
+- Synth
+- Rumen
+
+Their job parsing method are: 
+- SLS trace: https://github.com/apache/hadoop/blob/005b854f6bad66defafae0abf95dabc6c36ca8b1/hadoop-tools/hadoop-sls/src/main/java/org/apache/hadoop/yarn/sls/SLSRunner.java#L479-L526
+- Synth: https://github.com/apache/hadoop/blob/005b854f6bad66defafae0abf95dabc6c36ca8b1/hadoop-tools/hadoop-sls/src/main/java/org/apache/hadoop/yarn/sls/SLSRunner.java#L722-L790
+- Rumen: https://github.com/apache/hadoop/blob/005b854f6bad66defafae0abf95dabc6c36ca8b1/hadoop-tools/hadoop-sls/src/main/java/org/apache/hadoop/yarn/sls/SLSRunner.java#L651-L716"
+5,Container runtime and local execution,3,YARN-8598,0.9986862848134522,Build Master Job Module for MaWo Application,"A job in MaWo application is a collection of Tasks. A Job consists of a setup task, a list of tasks and a teardown task. 
+ * JobBuilder
+ ** SimpleTaskJobBuilder : SimpleJobBuilder should be able to parse simpleJobdescription file. In this file format, each line is considered as Task
+ ** SimpleTaskJsonJobBuilder: Utility to parse json job description file. 
+
+ "
+6,Resource requests and hardware allocation,1,YARN-789,0.9998148559579352,Enable zero capabilities resource requests in fair scheduler,"Per discussion in YARN-689, reposting updated use case:
+
+1. I have a set of services co-existing with a Yarn cluster.
+
+2. These services run out of band from Yarn. They are not started as yarn containers and they don't use Yarn containers for processing.
+
+3. These services use, dynamically, different amounts of CPU and memory based on their load. They manage their CPU and memory requirements independently. In other words, depending on their load, they may require more CPU but not memory or vice-versa.
+By using YARN as RM for these services I'm able share and utilize the resources of the cluster appropriately and in a dynamic way. Yarn keeps tab of all the resources.
+
+These services run an AM that reserves resources on their behalf. When this AM gets the requested resources, the services bump up their CPU/memory utilization out of band from Yarn. If the Yarn allocations are released/preempted, the services back off on their resources utilization. By doing this, Yarn and these service correctly share the cluster resources, being Yarn RM the only one that does the overall resource bookkeeping.
+
+The services AM, not to break the lifecycle of containers, start containers in the corresponding NMs. These container processes do basically a sleep forever (i.e. sleep 10000d). They are almost not using any CPU nor memory (less than 1MB). Thus it is reasonable to assume their required CPU and memory utilization is NIL (more on hard enforcement later). Because of this almost NIL utilization of CPU and memory, it is possible to specify, when doing a request, zero as one of the dimensions (CPU or memory).
+
+The current limitation is that the increment is also the minimum. 
+
+If we set the memory increment to 1MB. When doing a pure CPU request, we would have to specify 1MB of memory. That would work. However it would allow discretionary memory requests without a desired normalization (increments of 256, 512, etc).
+
+If we set the CPU increment to 1CPU. When doing a pure memory request, we would have to specify 1CPU. CPU amounts a much smaller than memory amounts, and because we don't have fractional CPUs, it would mean that all my pure memory requests will be wasting 1 CPU thus reducing the overall utilization of the cluster.
+
+Finally, on hard enforcement. 
+
+* For CPU. Hard enforcement can be done via a cgroup cpu controller. Using an absolute minimum of a few CPU shares (ie 10) in the LinuxContainerExecutor we ensure there is enough CPU cycles to run the sleep process. This absolute minimum would only kick-in if zero is allowed, otherwise will never kick in as the shares for 1 CPU are 1024.
+
+* For Memory. Hard enforcement is currently done by the ProcfsBasedProcessTree.java, using a minimum absolute of 1 or 2 MBs would take care of zero memory resources. And again,  this absolute minimum would only kick-in if zero is allowed, otherwise will never kick in as the increment memory is in several MBs if not 1GB."
+6,Resource requests and hardware allocation,2,YARN-3870,0.9996711824279887,Providing raw container request information for fine scheduling,"Currently, when AM sends container requests to RM and scheduler, it expands individual container requests into host/rack/any format. For instance, if I am asking for container request with preference ""host1, host2, host3"", assuming all are in the same rack rack1, instead of sending one raw container request to RM/Scheduler with raw preference list, it basically expand it to become 5 different objects with host1, host2, host3, rack1 and any in there. When scheduler receives information, it basically already lost the raw request. This is ok for single container request, but it will cause trouble when dealing with multiple container requests from the same application. Consider this case:
+6 hosts, two racks:
+rack1 (host1, host2, host3) rack2 (host4, host5, host6)
+When application requests two containers with different data locality preference:
+c1: host1, host2, host4
+c2: host2, host3, host5
+This will end up with following container request list when client sending request to RM/Scheduler:
+host1: 1 instance
+host2: 2 instances
+host3: 1 instance
+host4: 1 instance
+host5: 1 instance
+rack1: 2 instances
+rack2: 2 instances
+any: 2 instances
+Fundamentally, it is hard for scheduler to make a right judgement without knowing the raw container request. The situation will get worse when dealing with affinity and anti-affinity or even gang scheduling etc.
+
+We need some way to provide raw container request information for fine scheduling purpose."
+6,Resource requests and hardware allocation,3,YARN-951,0.999660002719978,Add hard minimum resource capabilities for container launching,"This is a follow up of YARN-789, which enabled FairScheduler to handle zero capabilities resource requests in one dimension (either zero CPU or zero memory).
+
+When resource enforcement is enabled (cgroups for CPU and ProcfsBasedProcessTree for memory) we cannot use zero because the underlying container processes will be killed.
+
+We need to introduce an absolute or hard minimum:
+
+* For CPU. Hard enforcement can be done via a cgroup cpu controller. Using an absolute minimum of a few CPU shares (ie 10) in the LinuxContainerExecutor we ensure there is enough CPU cycles to run the sleep process. This absolute minimum would only kick-in if zero is allowed, otherwise will never kick in as the shares for 1 CPU are 1024.
+
+* For Memory. Hard enforcement is currently done by the ProcfsBasedProcessTree.java, using a minimum absolute of 1 or 2 MBs would take care of zero memory resources. And again, this absolute minimum would only kick-in if zero is allowed, otherwise will never kick in as the increment memory is in several MBs if not 1GB.
+
+There would be no default for this hard minimum, if not set no correction will be done. If set, then the MAX(hard-minimum, container-resource-capability) will be used. 
+
+Effectively there will not be any impact unless the hard minimum capabilities are explicitly set.
+
+And, even if set, unless the scheduler is configured to allow zero capabilities, the hard-minimum value will not kick in unless is set to a value higher than the MIN capabilities for a container.
+
+Expected values, when set, would be 10 shares for CPU and 2 MB for memory.
+"

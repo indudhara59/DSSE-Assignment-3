@@ -1,0 +1,13 @@
+nmclient
+ontology_technology
+ontology_connector
+ontology_component
+upgrade
+track
+addition
+upgrade
+ontology_technology
+re-initialize
+restart
+rollback
+commit

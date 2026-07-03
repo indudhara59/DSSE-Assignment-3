@@ -1,0 +1,14 @@
+ontology_connector
+ontology_technology
+create
+renew
+cancel
+delegation
+ontology_connector_data
+ontology_connector
+ontology_requirement
+create
+renew
+cancel
+delegation
+ontology_connector_data

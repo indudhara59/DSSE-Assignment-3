@@ -1,0 +1,14 @@
+{
+  "corpus": "baseline_candidate",
+  "matrix_shape": [
+    1545,
+    6481
+  ],
+  "topic_count": 8,
+  "alpha": 0.01,
+  "eta": 0.01,
+  "max_iterations": 100,
+  "random_state": 42,
+  "top_words": 20,
+  "perplexity": 1433.5438420444464
+}

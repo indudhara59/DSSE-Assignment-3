@@ -1,0 +1,17 @@
+define
+store
+abstraction
+ontology_connector
+different
+storage
+impls
+store
+timeline
+ontology_connector_data
+ontology_component
+ontology_technology
+convert
+store-facing
+obects
+user-facing
+ontology_connector_data

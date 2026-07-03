@@ -1,0 +1,14 @@
+ontology_component
+handle
+graceful
+shutdown
+ontology_component
+instead
+ontology_component
+expiry
+ontology_component
+remove
+handle
+ontology_component
+shutdown
+gracefully

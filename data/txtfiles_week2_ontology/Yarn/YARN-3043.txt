@@ -1,0 +1,15 @@
+ontology_connector_data
+ontology_component
+create
+configuration
+metadata
+part
+ontology_component
+design
+yarn-2928
+create
+ontology_component
+configuration
+metadata
+ontology_quality_attribute
+ontology_component

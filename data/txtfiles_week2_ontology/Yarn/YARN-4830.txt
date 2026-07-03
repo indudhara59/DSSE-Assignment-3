@@ -1,0 +1,12 @@
+add
+support
+resource
+type
+ontology_component
+ontology_component
+support
+multiple
+resource
+type
+add
+ontology_component

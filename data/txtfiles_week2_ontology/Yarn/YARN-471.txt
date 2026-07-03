@@ -1,0 +1,13 @@
+ontology_component
+validate
+resource
+capability
+register
+ontology_component
+ontology_component
+register
+-1
+memory
+-1
+cpu
+ontology_component

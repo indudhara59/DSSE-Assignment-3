@@ -1,0 +1,16 @@
+add
+ontology_technology
+ontology_component
+support
+ontology_connector_data
+add
+new
+ontology_technology
+ontology_component
+fetch
+ontology_connector_data
+ontology_technology
+label
+resource
+ontology_connector_data
+ontology_technology

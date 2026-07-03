@@ -1,0 +1,7 @@
+move
+hadoop-mapreduce
+move
+hadoop-mapreduce-project
+hadoop-yarn-project
+ontology_technology
+trunk
